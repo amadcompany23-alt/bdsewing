@@ -1,0 +1,2598 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BD Sewing</title>
+
+  <meta name="description" content="BD Sewing - Sewing supplies, tailoring accessories, irons, threads and sewing products in Iraq and Kurdistan.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://amadcompany23-alt.github.io/bdsewing/">
+
+  <meta property="og:site_name" content="BD Sewing">
+  <meta property="og:title" content="BD Sewing">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amadcompany23-alt.github.io/bdsewing/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "BD Sewing",
+    "alternateName": "BD Sewing",
+    "url": "https://amadcompany23-alt.github.io/bdsewing/"
+  }
+  </script>
+
+  <script>
+    (() => {
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("bd-sewing-theme"); } catch (_) {}
+      const systemDark = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : (systemDark ? "dark" : "light");
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f2eb;
+    }
+
+    [hidden] { display: none !important; }
+
+    .bd-hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 620px;
+      padding: 105px clamp(24px, 7vw, 110px) 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      color: white;
+      background:
+        linear-gradient(rgba(7, 19, 27, .65), rgba(7, 19, 27, .65)),
+        url("back.jpeg") center / cover no-repeat,
+        #101a22;
+    }
+
+    .bd-hero::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(242, 174, 44, .22);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .bd-hero__content {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+    }
+
+    .bd-hero__label {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid rgba(255, 190, 64, .55);
+      border-radius: 30px;
+      color: #ffc45b;
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .bd-hero h1 {
+      margin: 25px 0 18px;
+      font-size: clamp(36px, 5.5vw, 72px);
+      line-height: 1.25;
+    }
+
+    .bd-hero h1 em {
+      font-style: normal;
+      color: #f7ae2c;
+    }
+
+    .bd-hero__actions { margin-top: 32px; }
+
+    .bd-hero__primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 23px;
+      border-radius: 9px;
+      background: #f5a623;
+      color: #17212a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .bd-hero__note { margin-top: 35px; }
+
+    .bd-hero__mark {
+      flex: 0 0 280px;
+      width: 280px;
+      height: 280px;
+      border: 2px solid rgba(247, 174, 44, .5);
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 0 90px rgba(245, 166, 35, .13);
+    }
+
+    .bd-hero__mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* بوتونێ زمانان */
+    .site-topbar {
+      position: absolute;
+      top: 24px;
+      right: clamp(24px, 7vw, 110px);
+      z-index: 3;
+    }
+
+    .language-switch {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid rgba(255, 190, 64, .65);
+      border-radius: 999px;
+      background: rgba(16, 26, 34, .82);
+    }
+
+    .language-switch button {
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: transparent;
+      color: white;
+      font: 600 13px Tahoma, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .language-switch button[aria-pressed="true"] {
+      background: #f5a623;
+      color: #17212a;
+    }
+
+    .language-switch button:focus-visible,
+    .catalog-card:focus-visible,
+    .product-dialog button:focus-visible {
+      outline: 2px solid #f5a623;
+      outline-offset: 3px;
+    }
+
+    /* لینکێن سۆشیال */
+    .social {
+      display: inline-block;
+      margin: 5px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .social:hover { filter: brightness(1.15); }
+    .whatsapp { background: #25d366; }
+    .instagram {
+      background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf);
+    }
+    .facebook { background: #1877f2; }
+    .tiktok { background: #111; }
+    .snapchat { background: #f39c12; }
+
+    /* جۆرێن بەرهەمان */
+    .catalog {
+      max-width: 1200px;
+      margin: auto;
+      padding: 55px 22px 80px;
+      color: #17222b;
+    }
+
+    .catalog h2 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4vw, 42px);
+    }
+
+    .catalog-intro {
+      margin: 0 0 27px;
+      color: #58636b;
+      line-height: 1.8;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .catalog-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      text-align: start;
+      border: 1px solid #e8e1d3;
+      border-radius: 17px;
+      background: white;
+      box-shadow: 0 10px 25px #17222b16;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .catalog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 17px 30px #17222b26;
+    }
+
+    .catalog-art {
+      position: relative;
+      height: 165px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), #14212b);
+      color: white;
+      font-size: 65px;
+    }
+
+    .catalog-card--milky .catalog-art {
+      background: #EADCC2;
+      color: #17222b;
+    }
+
+    .catalog-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .catalog-card__body {
+      display: block;
+      padding: 18px;
+    }
+
+    .catalog-card__name {
+      display: block;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .catalog-card__hint {
+      display: block;
+      margin-top: 8px;
+      color: #657078;
+      font-size: 14px;
+    }
+
+    .catalog-card__bar {
+      display: block;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .catalog-back {
+      margin-bottom: 22px;
+      padding: 9px 16px;
+      border: 1px solid #b18b43;
+      border-radius: 9px;
+      background: transparent;
+      color: #17222b;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* پەنجەرەیا وێنەیان */
+    .product-dialog {
+      width: min(850px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      padding: 28px;
+      border: 0;
+      border-radius: 18px;
+      background: white;
+      color: #17222b;
+      font: inherit;
+    }
+
+    .product-dialog::backdrop {
+      background: rgba(7, 19, 27, .78);
+    }
+
+    .product-dialog h2 {
+      margin: 0 0 20px;
+      padding-left: 42px;
+    }
+
+    .product-dialog__close {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: #eee;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .product-dialog__gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: 14px;
+    }
+
+    .product-dialog__gallery img {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f5f2eb;
+    }
+
+    .product-dialog--pdf {
+      width: min(1100px, calc(100% - 24px));
+    }
+
+    .product-dialog--pdf .product-dialog__gallery {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-pdf-link {
+      align-self: flex-start;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: #2d6c9d;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .product-pdf-frame {
+      display: block;
+      width: 100%;
+      height: 65vh;
+      height: 65dvh;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #f5f2eb;
+    }
+
+    .catalog-cover-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: min(360px, 100%);
+      margin: 12px auto;
+      padding: 20px;
+      border: 1px solid #d8c8a6;
+      border-radius: 18px;
+      background: #faf7f0;
+      color: #17222b;
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 22px #17222b14;
+    }
+    .catalog-cover-button:hover { background: #f0e8d8; }
+    .catalog-cover-button:focus-visible { outline: 3px solid #2d6c9d; outline-offset: 4px; }
+    .catalog-cover-button img { max-height: 280px; background: transparent; }
+    .catalog-cover-button img[hidden] { display: none; }
+    .catalog-cover-title { font-size: 24px; font-weight: bold; }
+    .catalog-cover-hint { color: #2d6c9d; font-weight: bold; }
+    .catalog-cover-art {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: min(220px, 100%);
+      padding: 32px 20px;
+      border-inline-start: 10px solid #2d6c9d;
+      border-radius: 6px 14px 14px 6px;
+      background: #fff;
+      box-shadow: 4px 7px 12px #17222b24;
+    }
+    .catalog-cover-art[hidden] { display: none; }
+    .catalog-cover-art span { aspect-ratio: 1; border-radius: 50%; }
+
+    @media (max-width: 700px) {
+      .bd-hero {
+        min-height: auto;
+        padding: 105px 28px 75px;
+      }
+
+      .bd-hero__mark { display: none; }
+
+      .site-topbar {
+        top: 16px;
+        right: 20px;
+      }
+
+      .bd-hero__primary { width: 100%; }
+    }
+
+    @media (max-width: 600px) {
+      .catalog { padding: 38px 16px 60px; }
+
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .catalog-art {
+        height: 125px;
+        font-size: 48px;
+      }
+
+      .catalog-card__body { padding: 12px; }
+      .catalog-card__name { font-size: 17px; }
+    }
+      .zipper-config {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .zipper-photo { position: sticky; top: 0; text-align: center; }
+    .zipper-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 58vh;
+      max-height: 58dvh;
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+    }
+    .zipper-status { margin: 10px 0; font-weight: bold; font-size: 18px; }
+    .zipper-note { font-size: 13px; color: #63717c; margin: 8px 0; }
+    .zipper-search {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #abb9c2;
+      border-radius: 10px;
+      font: inherit;
+      margin-bottom: 14px;
+    }
+    .zipper-swatches { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+    .zipper-swatch {
+      min-width: 0;
+      padding: 5px;
+      border: 2px solid #e0e5e8;
+      border-radius: 10px;
+      background: white;
+      color: #17222b;
+      font: inherit;
+      cursor: pointer;
+    }
+    .zipper-swatch[aria-pressed="true"] { border-color: #2d6c9d; box-shadow: 0 0 0 2px #2d6c9d40; }
+    .zipper-swatch:focus-visible { outline: 3px solid #2d6c9d; outline-offset: 2px; }
+    .zipper-chip { display: block; height: 48px; border-radius: 5px; border: 1px solid #0002; }
+    .zipper-code { display: block; padding-top: 4px; font-weight: bold; direction: ltr; }
+    .zipper-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .zipper-actions button, .zipper-actions a {
+      border: 1px solid #2d6c9d;
+      border-radius: 8px;
+      background: white;
+      color: #2d6c9d;
+      padding: 9px 12px;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .zipper-empty { color: #63717c; }
+    @media (max-width: 700px) {
+      .zipper-config { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      .zipper-photo { position: static; }
+      .zipper-canvas { max-height: 39vh; max-height: 39dvh; }
+      .zipper-swatches { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+      .product-dialog--pdf { padding: 18px; box-sizing: border-box; }
+    }
+
+  
+
+    /* BD Sewing: colours, motion and phone layout */
+    :root { --ink:#183449; --muted:#71808a; --paper:#faf9f6; --line:#e9e7e1; --brand:#28698f; --orange:#d9834b; }
+    html { scroll-behavior:smooth; scroll-padding-top:84px; }
+    body { background:var(--paper); color:var(--ink); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    button,a,input { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    a,button { transition:transform .25s,background .25s,box-shadow .25s; }
+    :focus-visible { outline:3px solid #4c94b8; outline-offset:4px; }
+    .modern-header { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:16px; background:#faf9f6ef; backdrop-filter:blur(18px); padding:17px max(28px,calc((100vw - 1240px)/2)); border-bottom:1px solid #e9e7e1b0; }
+    .modern-brand { display:flex; align-items:center; gap:11px; direction:ltr; color:var(--ink); text-decoration:none; font:700 20px Arial,sans-serif; letter-spacing:1px; }
+    .modern-monogram { display:grid; place-items:center; width:44px; height:44px; background:var(--ink); border-radius:14px 4px 14px 4px; color:white; font:700 21px Georgia,serif; box-shadow:3px 3px 0 #d9e6eb; }
+    .brand-stack { display:flex; flex-direction:column; gap:4px; }
+    .brand-stack small { font:500 8px Arial,sans-serif; letter-spacing:2.8px; color:var(--muted); }
+    .site-topbar { position:static; }
+    .language-switch { background:#eeede8; border:0; padding:4px; border-radius:11px; gap:2px; }
+    .language-switch button { color:#73808a; padding:7px 13px; min-height:35px; border-radius:8px; font-size:12px; }
+    .language-switch button[aria-pressed="true"] { background:#fff; color:var(--ink); box-shadow:0 2px 5px #193c4a10; }
+    .bd-hero { position:relative; max-width:1240px; margin:auto; min-height:580px; padding:54px 28px 44px; display:grid; grid-template-columns:1.05fr 1fr; align-items:center; gap:72px; color:var(--ink); background:none; overflow:hidden; }
+    .bd-hero::before { display:none; }
+    .bd-hero__content { max-width:none; }
+    .bd-hero__label { display:inline-flex; align-items:center; gap:10px; padding:0; border:0; border-radius:0; color:var(--brand); font:600 10px Arial,sans-serif; letter-spacing:2.5px; }
+    .bd-hero__label::before { content:""; width:26px; height:1px; background:var(--brand); }
+    .bd-hero h1 { margin:23px 0 16px; font-size:clamp(34px,4vw,55px); line-height:1.55; letter-spacing:-1.2px; font-weight:700; }
+    .bd-hero h1 em { color:var(--brand); position:relative; white-space:nowrap; }
+    .bd-hero h1 em::after { content:""; position:absolute; inset-inline:0; bottom:-7px; height:8px; border-top:2px solid #d8a37c; border-radius:50%; transform:rotate(-3deg); }
+    .bd-hero h3 { font-size:15px; color:var(--muted); margin:0; font-weight:400; }
+    .bd-hero__actions { display:flex; align-items:center; gap:12px; margin-top:30px; }
+    .bd-hero__primary { min-height:54px; padding:13px 25px; display:inline-flex; align-items:center; justify-content:center; gap:15px; border-radius:11px; background:var(--ink); color:#fff; font-size:14px; text-decoration:none; box-shadow:0 7px 18px #18344916; }
+    .bd-hero__primary:hover { background:var(--brand); transform:translateY(-3px); box-shadow:0 12px 24px #18344925; }
+    .bd-hero__primary:active { transform:translateY(0) scale(.98); }
+    .social-links { display:flex; align-items:center; gap:10px; margin-top:27px; }
+    .social,.social.whatsapp,.social.instagram,.social.facebook,.social.tiktok,.social.snapchat { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; min-height:44px; padding:11px; margin:0; border:1px solid #e2e6e8; border-radius:50%; color:var(--ink); background:#fff; text-decoration:none; }
+    .social svg { width:21px; height:21px; display:block; }
+    .social.whatsapp { color:#24925a; }
+    .social.instagram { color:#b5467a; }
+    .social.facebook { color:#1877f2; }
+    .social.tiktok { color:#111; }
+    .social.snapchat { color:#171717; }
+    .social:hover { transform:translateY(-4px); border-color:#b8cbd5; box-shadow:0 7px 15px #193c4a10; filter:none; }
+    .bd-hero__note { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:24px; padding-top:18px; border-top:1px solid var(--line); }
+    .bd-hero__note h3 { font-size:11px; }
+    .bd-hero__note .phone { color:var(--ink) !important; }
+    .hero-stage { position:relative; min-width:0; height:460px; display:grid; place-items:center; direction:ltr; }
+    .stage-disc { position:absolute; width:355px; height:355px; border-radius:50%; background:#e7eff0; top:57px; }
+    .stage-disc::before { content:""; position:absolute; inset:-20px; border:1px dashed #b7cbd080; border-radius:50%; animation:orbit 90s linear infinite; }
+    .stage-disc::after { content:""; position:absolute; width:13px; height:13px; background:#dca57d; border:5px solid var(--paper); border-radius:50%; top:-26px; left:50%; box-sizing:content-box; }
+    .hero-product-card { position:relative; width:300px; height:300px; border-radius:50%; background:#080808; box-shadow:0 26px 48px #20415b18; border:2px solid #c3984560; overflow:hidden; transform:rotate(-7deg); animation:float-main 7s ease-in-out infinite; }
+    .hero-product-card img { display:block; width:100%; height:100%; object-fit:cover; background:#080808; }
+    .stage-badge { position:absolute; padding:13px 17px; display:flex; gap:11px; align-items:center; border:1px solid #ffffff; border-radius:14px; background:#ffffffed; box-shadow:0 8px 30px #20415b10; font:600 12px Tahoma,Arial,sans-serif; color:var(--ink); direction:rtl; animation:float-badge 6s ease-in-out infinite; }
+    .stage-badge svg { width:23px; height:23px; color:var(--brand); flex-shrink:0; }
+    .stage-badge--top { top:52px; right:0; }
+    .stage-badge--bottom { bottom:46px; left:2px; animation-delay:-3s; }
+    .stage-swatches { position:absolute; bottom:5px; right:46px; display:flex; gap:7px; padding:11px 14px; background:#fff; border-radius:40px; box-shadow:0 6px 20px #193c4a09; }
+    .stage-swatches span { width:17px; height:17px; border-radius:50%; background:var(--swatch); border:2px solid #fff; outline:1px solid #18344912; }
+    .thread-trail { position:absolute; width:100%; height:100%; inset:0; overflow:visible; pointer-events:none; }
+    .thread-trail path { stroke-dasharray:5 7; animation:thread-flow 12s linear infinite; }
+    .service-ribbon { display:grid; grid-template-columns:repeat(3,1fr); max-width:1184px; margin:0 auto 10px; padding:22px 0; border-block:1px solid var(--line); }
+    .service-ribbon>div { display:flex; align-items:center; justify-content:center; gap:11px; padding:0 14px; font-size:13px; color:var(--ink); }
+    .service-ribbon>div+div { border-inline-start:1px solid var(--line); }
+    .service-ribbon svg { width:24px; height:24px; flex-shrink:0; color:var(--brand); }
+    .catalog { max-width:1240px; margin:auto; padding:54px 28px 70px; color:var(--ink); }
+    .catalog-header { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px; }
+    .catalog-heading { flex:1; }
+    .section-kicker { font:600 9px Arial,sans-serif; letter-spacing:2.5px; color:var(--orange); display:block; margin-bottom:9px; }
+    .catalog h2 { font-size:28px; margin:0 0 7px; line-height:1.5; }
+    .catalog-intro { margin:0; color:var(--muted); font-size:12px; }
+    .catalog-search-wrap { position:relative; width:300px; flex-shrink:0; }
+    .catalog-search-wrap svg { position:absolute; inset-inline-start:15px; top:16px; color:#8898a3; width:18px; height:18px; pointer-events:none; }
+    .catalog-search { width:100%; border:1px solid #e2e6e8; background:#fff; color:var(--ink); min-height:50px; border-radius:12px; font:14px Tahoma,Arial,sans-serif; padding:12px 42px 12px 12px; padding-inline:42px 12px; }
+    .catalog-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    .catalog-card { display:flex; flex-direction:column; position:relative; border:1px solid #e9e9e5; border-radius:16px; box-shadow:none; background:white; color:var(--ink); overflow:hidden; }
+    .catalog-card:hover { transform:translateY(-6px); box-shadow:0 14px 28px #193c4a10; border-color:#c6d5dc; }
+    .catalog-card:active { transform:scale(.98); }
+    .catalog-art,.catalog-card--milky .catalog-art { height:185px; width:100%; background:#f0f3f2; color:#517b8e; font-size:50px; border-radius:0; border-bottom:1px solid #eef0ee; }
+    .catalog-art>svg { width:63px; height:63px; stroke-width:1.1; }
+    .catalog-art img { padding:17px; object-fit:contain; mix-blend-mode:multiply; transition:transform .5s; }
+    .catalog-card:hover .catalog-art img { transform:scale(1.06); }
+    .catalog-card:nth-child(4n+2) .catalog-art { background:#f5f0e9; color:#a48160; }
+    .catalog-card:nth-child(4n+3) .catalog-art { background:#edf1f7; color:#6b819e; }
+    .catalog-card:nth-child(4n+4) .catalog-art { background:#f4f0f1; color:#a2838e; }
+    .catalog-card__body { flex:1; padding:17px; padding-inline-end:35px; }
+    .catalog-card__name { font-size:16px; line-height:1.7; overflow-wrap:anywhere; }
+    .catalog-card__hint { margin-top:6px; color:var(--muted); font-size:11px; font-weight:400; }
+    .catalog-card__bar { display:none; }
+    .card-arrow { position:absolute; inset-inline-end:13px; bottom:24px; color:var(--brand); width:19px; height:19px; }
+    [dir="rtl"] .card-arrow { transform:rotate(180deg); }
+    .catalog-back { padding:9px 15px; min-height:44px; background:white; color:var(--ink); border:1px solid #d8e0e4; border-radius:10px; font-size:12px; }
+    #itemHeading { margin-bottom:24px; }
+    .product-dialog { border-radius:22px; padding:30px; max-height:calc(100dvh - 30px); overscroll-behavior:contain; box-shadow:0 25px 100px #102a4440; animation:dialog-in .3s ease-out; }
+    .product-dialog::backdrop { background:#102b44b5; backdrop-filter:blur(6px); }
+    .product-dialog h2 { font-size:21px; padding-left:0; padding-inline-end:45px; }
+    .product-dialog__close { height:44px; width:44px; border:1px solid #e1e6e9; background:#f6f7f7; color:var(--ink); z-index:3; }
+    body:has(.product-dialog[open]) { overflow:hidden; }
+    .zipper-search { min-height:48px; font-size:16px; border-color:#d6e0e6; }
+    .zipper-swatch { min-height:76px; transition:transform .2s,box-shadow .2s; }
+    .zipper-swatch:hover { transform:translateY(-2px); }
+    .zipper-swatch[aria-pressed="true"] { box-shadow:0 0 0 3px #28739230; }
+    .zipper-actions button,.zipper-actions a { min-height:44px; border-radius:10px; }
+    .catalog-empty { color:var(--muted); text-align:center; padding:24px; }
+    .modern-footer { display:flex; align-items:center; justify-content:space-between; max-width:1184px; margin:auto; padding:25px 0; border-top:1px solid var(--line); color:var(--muted); font:10px Arial,sans-serif; letter-spacing:1.5px; }
+    .footer-socials { display:flex; gap:8px; }
+    .footer-socials .social { width:35px; height:35px; min-height:35px; padding:8px; }
+    .mobile-dock { display:none; }
+    .reveal-in { animation:reveal-in .6s cubic-bezier(.2,.7,.2,1) backwards; animation-delay:var(--delay,0ms); }
+    .bd-hero__content { animation:reveal-in .8s both; }
+    @keyframes reveal-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes float-main { 0%,100% {transform:translateY(0) rotate(-7deg);} 50% {transform:translateY(-12px) rotate(-4deg);} }
+    @keyframes float-badge { 0%,100% {transform:translateY(0);} 50% {transform:translateY(-8px);} }
+    @keyframes orbit { to {transform:rotate(360deg);} }
+    @keyframes thread-flow { to {stroke-dashoffset:-120;} }
+    @keyframes dialog-in { from {opacity:0; transform:translateY(24px);} to {opacity:1;transform:translateY(0);} }
+    @media(max-width:1000px) { .bd-hero { gap:30px; } .hero-stage { height:410px; } .stage-disc { width:290px;height:290px; } .hero-product-card { width:260px;height:260px; } .stage-badge { font-size:11px;padding:11px; } .catalog-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .service-ribbon,.modern-footer { margin-inline:28px; } }
+    @media(max-width:700px) {
+      html { scroll-padding-top:75px; }
+      body { padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
+      .modern-header { padding:13px 18px; gap:8px; }
+      .modern-brand { gap:8px; font-size:14px; letter-spacing:.5px; }
+      .modern-monogram { width:34px;height:36px;font-size:18px;border-radius:10px 3px 10px 3px; }
+      .brand-stack small { font-size:6px;letter-spacing:1.7px; }
+      .language-switch { padding:3px; border-radius:9px; }
+      .language-switch button { padding:5px 8px; min-height:32px; font-size:10px; border-radius:7px; }
+      .bd-hero { display:flex; flex-direction:column; padding:28px 22px 22px; gap:15px; min-height:0; text-align:center; overflow:hidden; }
+      .bd-hero__content { width:100%; }
+      .bd-hero__label { font-size:8px;letter-spacing:2px; }
+      .bd-hero h1 { font-size:clamp(28px,7.5vw,39px); line-height:1.55; margin:17px 0 13px; letter-spacing:-.8px; }
+      .bd-hero h3 { font-size:12px; }
+      .bd-hero__actions { justify-content:center; margin-top:23px; }
+      .bd-hero__primary { width:auto; min-width:210px; min-height:49px; font-size:13px; border-radius:10px; }
+      .social-links { justify-content:center; gap:10px; margin-top:22px; }
+      .social,.social.whatsapp,.social.instagram,.social.facebook,.social.tiktok,.social.snapchat { width:42px;height:42px;min-height:42px;padding:10px; }
+      .bd-hero__note { justify-content:center; gap:3px 14px; margin-top:17px; padding-top:12px; }
+      .bd-hero__note h3 { font-size:10px; }
+      .hero-stage { display:grid; width:min(350px,100%); height:300px; margin-top:4px; }
+      .stage-disc { width:238px; height:238px; top:24px; }
+      .stage-disc::before { inset:-12px; }
+      .hero-product-card { width:220px; height:220px; border-width:2px; border-radius:50%; }
+      .stage-badge { font-size:9px; padding:10px; border-radius:11px; gap:6px; max-width:150px; }
+      .stage-badge svg { width:19px;height:19px; }
+      .stage-badge--top { top:31px; right:0; }
+      .stage-badge--bottom { bottom:39px; left:0; }
+      .stage-swatches { bottom:0; right:15px; gap:5px; padding:9px 11px; }
+      .stage-swatches span { width:13px;height:13px; }
+      .service-ribbon { margin:0 18px; padding:17px 0; }
+      .service-ribbon>div { flex-direction:column; gap:6px; text-align:center; padding:0 6px; font-size:9px; line-height:1.7; }
+      .service-ribbon svg { width:21px;height:21px; }
+      .catalog { padding:30px 18px 40px; }
+      .catalog-header { flex-direction:column; align-items:stretch; gap:18px; margin-bottom:20px; }
+      .catalog h2 { font-size:24px; }
+      .section-kicker { font-size:8px;letter-spacing:2px; }
+      .catalog-intro { font-size:11px; }
+      .catalog-search-wrap { width:100%; }
+      .catalog-search { min-height:48px; font-size:16px; }
+      .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .catalog-card { border-radius:13px; }
+      .catalog-art,.catalog-card--milky .catalog-art { height:143px; }
+      .catalog-art img { padding:12px; }
+      .catalog-art>svg { width:51px;height:51px; }
+      .catalog-card__body { padding:12px; padding-inline-end:27px; }
+      .catalog-card__name { font-size:13px; }
+      .catalog-card__hint { font-size:9px; margin-top:5px; }
+      .card-arrow { width:15px;height:15px;inset-inline-end:9px;bottom:21px; }
+      .modern-footer { margin-inline:18px; padding:22px 0; flex-direction:column; gap:17px; font-size:9px; }
+      .mobile-dock { position:fixed; inset-inline:12px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:12; display:grid; grid-template-columns:1fr 1fr 1fr; padding:7px 5px; border:1px solid #e5e9e9; border-radius:20px; background:#fffffff5; box-shadow:0 6px 35px #14344820; backdrop-filter:blur(20px); }
+      .mobile-dock a { min-height:46px; display:flex; justify-content:center;align-items:center;gap:5px;flex-direction:column; color:#84929b;text-decoration:none;font-size:9px;border-radius:14px; }
+      .mobile-dock svg { width:20px;height:20px; }
+      .mobile-dock a.is-active { color:var(--brand); background:#edf3f7; }
+      .mobile-dock .dock-whatsapp { color:#258057; }
+      .product-dialog,.product-dialog--pdf { width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0; padding:25px 16px calc(20px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0; }
+      .product-dialog h2 { font-size:18px;min-height:36px; }
+      .zipper-config { gap:14px; }
+    }
+    @media(max-width:350px) { .brand-stack small { display:none; } .modern-brand { font-size:12px; } .modern-header { padding-inline:12px; } .language-switch button { padding-inline:6px; } .bd-hero { padding-inline:18px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none !important; transition:none !important; } }
+
+
+    /* Light and night modes, both with gold brand accents. */
+    :root { color-scheme:light; --ink:#30291d; --muted:#82745d; --paper:#faf8f2; --line:#e8dfcb; --brand:#8c6728; --orange:#a47a33; }
+    body { background:radial-gradient(ellipse at 25% 15%,#e5c78916,transparent 40%),var(--paper); }
+    :focus-visible { outline-color:#ab7e35; }
+    .modern-header { background:#faf8f2ef; border-bottom-color:var(--line); }
+    .modern-monogram { background:linear-gradient(140deg,#e9cd8c,#ba8d43); color:#211b10; box-shadow:3px 3px 0 #caa76333; }
+    .language-switch { background:#eee8d9; border:1px solid #ddd0b4; }
+    .language-switch button { color:#85734f; }
+    .language-switch button[aria-pressed="true"] { background:#fffdf8; color:#70501e; }
+    .bd-hero__primary { background:linear-gradient(120deg,#e4c47c,#c79b4c); color:#251d0f; box-shadow:0 7px 18px #93702c22; }
+    .bd-hero__primary:hover { background:#ebd39c; color:#251d0f; }
+    .social,.social.whatsapp,.social.instagram,.social.facebook,.social.tiktok,.social.snapchat { color:#936b2a; border-color:#ddcfb3; background:#fffdf8; }
+    .social:hover { border-color:#ad823a; box-shadow:0 7px 15px #93702c16; }
+    .stage-disc { background:radial-gradient(circle,#ece1c8,#f1e9d8); }
+    .stage-disc::before { border-color:#bea16b77; }
+    .stage-disc::after { background:#cba25b; }
+    .stage-badge { background:#fffdf8ed; border-color:#e5d8bc; }
+    .stage-swatches { background:#fffdf8; }
+    .thread-trail path { stroke:#b58c46; }
+    .catalog-search { border-color:#e1d7c1; background:#fffdf8; }
+    .catalog-search-wrap svg { color:#a18c64; }
+    .catalog-card { background:#fffdf8; border-color:#e6ddca; }
+    .catalog-card:hover { border-color:#bb9a5b; }
+    .catalog-art,.catalog-card--milky .catalog-art,
+    .catalog-card:nth-child(4n+2) .catalog-art,
+    .catalog-card:nth-child(4n+3) .catalog-art,
+    .catalog-card:nth-child(4n+4) .catalog-art { background:#f1ece0; color:#a48750; border-bottom-color:#e8dfcc; }
+    .catalog-art img { mix-blend-mode:normal; background:#fff; }
+    .catalog-back { border-color:#d9c7a1; background:#fffdf8; }
+    .product-dialog { background:#fffdf8; color:#30291d; }
+    .product-dialog__close { background:#f0e8d7; color:#765725; border-color:#d9c7a1; }
+    .zipper-search { border-color:#d9c7a1; }
+    .zipper-swatch[aria-pressed="true"] { border-color:var(--brand); box-shadow:0 0 0 3px #bd974040; }
+    .zipper-actions button,.zipper-actions a { color:var(--brand); border-color:#b7914c; }
+    .catalog-cover-hint { color:var(--brand); }
+    .product-pdf-link { background:#b68b3c; color:#fff; }
+    .mobile-dock a.is-active { color:#866127; background:#f2e9d7; }
+    .mobile-dock .dock-whatsapp { color:#866127; }
+    .site-topbar { display:flex; align-items:center; gap:9px; }
+    .theme-toggle { width:42px; height:42px; display:inline-grid; place-items:center; border:1px solid #d9c7a1; border-radius:12px; padding:9px; background:#fffdf8; color:#8c6728; cursor:pointer; flex-shrink:0; }
+    .theme-toggle:hover { background:#f0e5cd; transform:translateY(-2px); }
+    .theme-toggle svg { width:21px; height:21px; }
+    .theme-toggle .theme-sun { display:none; }
+    html[data-theme="dark"] .theme-toggle { background:#211b11; color:#e4c27d; border-color:#ab864455; }
+    html[data-theme="dark"] .theme-toggle:hover { background:#332916; }
+    html[data-theme="dark"] .theme-toggle .theme-sun { display:block; }
+    html[data-theme="dark"] .theme-toggle .theme-moon { display:none; }
+    @media(max-width:700px) { .theme-toggle { width:36px;height:36px;padding:7px;border-radius:9px; } .site-topbar { gap:6px; } }
+    @media(max-width:380px) { .modern-header { flex-wrap:wrap; } .site-topbar { margin-inline-start:auto; } }
+
+:root[data-theme="dark"]{ color-scheme:dark; --ink:#f2e6cc; --muted:#b5aa94; --paper:#0c0c0d; --line:#aa85452e; --brand:#d8b56c; --orange:#d8b56c; }
+html[data-theme="dark"] body{ background:radial-gradient(ellipse at 25% 15%,#a5782810,transparent 40%),var(--paper); }
+html[data-theme="dark"] ::selection{ background:#d8b56c; color:#111; }
+html[data-theme="dark"] :focus-visible{ outline-color:#e4c37d; }
+html[data-theme="dark"] .modern-header{ background:#0c0c0def; border-bottom-color:var(--line); }
+html[data-theme="dark"] .modern-monogram{ background:linear-gradient(140deg,#f3d996,#b98a39); color:#12100a; box-shadow:3px 3px 0 #8e6b2a40; }
+html[data-theme="dark"] .language-switch{ background:#191713; border:1px solid #a9864035; }
+html[data-theme="dark"] .language-switch button{ color:#b5aa94; }
+html[data-theme="dark"] .language-switch button[aria-pressed="true"]{ background:#d8b56c; color:#16130b; box-shadow:0 2px 10px #d8b56c1a; }
+html[data-theme="dark"] .bd-hero h1{ color:#f5eddd; }
+html[data-theme="dark"] .bd-hero h1 em::after{ border-top-color:#bc9248; }
+html[data-theme="dark"] .bd-hero__primary{ background:linear-gradient(120deg,#edd08a,#c69a48); color:#15120a; box-shadow:0 7px 25px #c99b4026; }
+html[data-theme="dark"] .bd-hero__primary:hover{ background:linear-gradient(120deg,#fae4b1,#dfb75d); color:#100d06; box-shadow:0 12px 30px #c99b4033; }
+html[data-theme="dark"] .social,
+html[data-theme="dark"] .social.whatsapp,
+html[data-theme="dark"] .social.instagram,
+html[data-theme="dark"] .social.facebook,
+html[data-theme="dark"] .social.tiktok,
+html[data-theme="dark"] .social.snapchat{ color:#dfbc73; background:#191713; border-color:#b08a444a; }
+html[data-theme="dark"] .social:hover{ background:#292213; border-color:#e0bd74; box-shadow:0 7px 20px #0005; }
+html[data-theme="dark"] .stage-disc{ background:radial-gradient(circle,#9a702a20,#27201370 65%,#151410); }
+html[data-theme="dark"] .stage-disc::before{ border-color:#d8b56c55; }
+html[data-theme="dark"] .stage-disc::after{ background:#e3bd70; }
+html[data-theme="dark"] .hero-product-card{ box-shadow:0 20px 65px #b8892120; border-color:#c49c4c80; }
+html[data-theme="dark"] .stage-badge{ background:#191713ed; border-color:#b08a444a; box-shadow:0 8px 30px #0005; color:#ecd7aa; }
+html[data-theme="dark"] .stage-swatches{ background:#191713; border:1px solid #aa85453d; box-shadow:0 6px 20px #0003; }
+html[data-theme="dark"] .stage-swatches span{ border-color:#191713; outline-color:#b18a4433; }
+html[data-theme="dark"] .stage-swatches span:nth-child(1){ background:#805b27; }
+html[data-theme="dark"] .stage-swatches span:nth-child(2){ background:#b18843; }
+html[data-theme="dark"] .stage-swatches span:nth-child(3){ background:#dfbf78; }
+html[data-theme="dark"] .stage-swatches span:nth-child(4){ background:#f0d9a0; }
+html[data-theme="dark"] .stage-swatches span:nth-child(5){ background:#a47a37; }
+html[data-theme="dark"] .thread-trail path{ stroke:#d8b56c; }
+html[data-theme="dark"] .catalog-search{ background:#171613; border-color:#a9864045; color:#f1e3c6; }
+html[data-theme="dark"] .catalog-search::placeholder,
+html[data-theme="dark"] .zipper-search::placeholder{ color:#a99c84; opacity:1; }
+html[data-theme="dark"] .catalog-search-wrap svg{ color:#c5a56a; }
+html[data-theme="dark"] .catalog-card{ background:#151412; border-color:#a9864038; }
+html[data-theme="dark"] .catalog-card:hover{ border-color:#bf9a55; box-shadow:0 14px 28px #0005; }
+html[data-theme="dark"] .catalog-art,
+html[data-theme="dark"] .catalog-card--milky .catalog-art,
+html[data-theme="dark"] .catalog-card:nth-child(4n+2) .catalog-art,
+html[data-theme="dark"] .catalog-card:nth-child(4n+3) .catalog-art,
+html[data-theme="dark"] .catalog-card:nth-child(4n+4) .catalog-art{ background:radial-gradient(ellipse at 50% 50%,#302718,#191712); color:#d3af69; border-bottom-color:#aa854522; }
+html[data-theme="dark"] .catalog-art img{ mix-blend-mode:normal; background:#fff; }
+html[data-theme="dark"] .catalog-card__hint{ color:#bbab8b; }
+html[data-theme="dark"] .catalog-back{ background:#191713; color:#ead6ae; border-color:#a9864055; }
+html[data-theme="dark"] .catalog-back:hover{ background:#2b2418; }
+html[data-theme="dark"] .product-dialog{ background:#151412; color:#f1e3c6; border:1px solid #b5904755; box-shadow:0 25px 100px #000a; }
+html[data-theme="dark"] .product-dialog::backdrop{ background:#000c; }
+html[data-theme="dark"] .product-dialog__close{ background:#292318; color:#efd49a; border-color:#b18a4455; }
+html[data-theme="dark"] .product-dialog__gallery img{ background:white; }
+html[data-theme="dark"] .zipper-search{ background:#211d16; color:#f1e3c6; border-color:#a9864055; }
+html[data-theme="dark"] .zipper-status{ color:#f1e3c6; }
+html[data-theme="dark"] .zipper-note,
+html[data-theme="dark"] .zipper-empty{ color:#b5aa94; }
+html[data-theme="dark"] .zipper-swatch{ background:#211d16; color:#f1e3c6; border-color:#74603a; }
+html[data-theme="dark"] .zipper-swatch[aria-pressed="true"]{ border-color:#e3bc6a; box-shadow:0 0 0 3px #d8b56c35; }
+html[data-theme="dark"] .zipper-swatch:focus-visible,
+html[data-theme="dark"] .catalog-cover-button:focus-visible{ outline-color:#e3bc6a; }
+html[data-theme="dark"] .zipper-actions button,
+html[data-theme="dark"] .zipper-actions a{ background:#211d16; color:#e3bc6a; border-color:#b08a44; }
+html[data-theme="dark"] .catalog-cover-button{ background:#211d16; color:#f1e3c6; border-color:#a9864055; }
+html[data-theme="dark"] .catalog-cover-button:hover{ background:#302719; }
+html[data-theme="dark"] .catalog-cover-hint{ color:#dfbc73; }
+html[data-theme="dark"] .catalog-cover-art{ border-inline-start-color:#cba45a; }
+html[data-theme="dark"] .product-pdf-link{ background:#d8b56c; color:#15120a; }
+html[data-theme="dark"] .product-pdf-frame{ border-color:#8c713a; }
+@media(max-width:700px){html[data-theme="dark"] .mobile-dock{ background:#171510f5; border-color:#b08a4455; box-shadow:0 6px 35px #0009; }
+html[data-theme="dark"] .mobile-dock a{ color:#b6a889; }
+html[data-theme="dark"] .mobile-dock a.is-active{ color:#ebca84; background:#342916; }
+html[data-theme="dark"] .mobile-dock .dock-whatsapp{ color:#dfbc73; }}
+  </style>
+</head>
+
+<body>
+  <header class="modern-header" id="home"><a class="modern-brand" href="#home"><span class="modern-monogram">BD</span><span class="brand-stack">BD SEWING<small>SEWING ESSENTIALS</small></span></a>    <div class="site-topbar">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="مودێ نایت" title="مودێ نایت">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.1A8.8 8.8 0 0 1 10.9 3.5 9 9 0 1 0 20.5 13.1Z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+      </button>
+      <div class="language-switch" role="group" aria-label="زمان / اللغة / Language">
+        <button type="button" data-lang="ku" aria-pressed="true">کوردی</button>
+        <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div></header>
+
+  <section class="bd-hero">
+
+
+    <div class="bd-hero__content">
+      <span class="bd-hero__label">BD SEWING COMPANY</span>
+
+      <h1 data-i18n-html="hero">
+        هەمی پێتڤیێن درینگەها<br><em>لجهەکی</em>
+      </h1>
+
+      <h3 data-i18n="wholesale">ب كت و كوم</h3>
+
+      <div class="bd-hero__actions">
+        <a class="bd-hero__primary"
+           href="#products"
+           id="showCategories"
+           data-i18n="showProducts">بەرهەمێن مە ببینە ←</a>
+      </div>
+
+      <div class="social-links">
+        <a class="social whatsapp"
+           href="https://wa.me/9647509828338" data-i18n-aria="whatsapp" aria-label="Whatsapp" title="Whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.7 7.7L3 21l1.8-4.3A9 9 0 1 1 21 11.5Z"/><path d="M8 7.5c-.5.4-.6 1.2-.2 2.2 1.1 3 3.1 5 6 5.8 1 .3 2-.1 2.5-1l-2.8-1.5-1 1c-1.8-.8-2.6-1.7-3.3-3.3l1-1-1.4-2.5Z" stroke-linejoin="round"/></svg></a>
+
+        <a class="social instagram"
+           href="https://www.instagram.com/bd_sewing_company/"
+           data-i18n-aria="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+
+        <a class="social facebook"
+           href="https://www.facebook.com/profile.php?id=61593183849455"
+           data-i18n-aria="facebook" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.1 22v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.7 1.8-1.7h1.9V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2v3.6h3.1V22Z"/></svg></a>
+
+        <a class="social tiktok"
+           href="https://www.tiktok.com/@bd_sewing_company"
+           data-i18n-aria="tiktok" aria-label="Tiktok" title="Tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 2h-3.3v13.8a2.8 2.8 0 1 1-2.4-2.7V9.7a6.2 6.2 0 1 0 5.7 6.2V8.6A8.3 8.3 0 0 0 20 10V6.6A5.3 5.3 0 0 1 15 2Z"/></svg></a>
+
+        <a class="social snapchat"
+           href="https://snapchat.com/t/SnuI0hqK"
+           data-i18n-aria="snapchat" aria-label="Snapchat" title="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-3 0-4.6 2-4.6 5 0 .8.1 1.8.1 2.3-.6.3-1.2-.5-1.8-.1-1 .7.7 1.5 1.7 1.8-.2 2-1.7 4-4.2 4.6-.8.3.1 1.1 1.8 1.3l.6 1.6c1.2-.5 2-.3 3.1.5 1 .7 2 .9 3.3.9s2.3-.2 3.3-.9c1.1-.8 1.9-1 3.1-.5l.6-1.6c1.7-.2 2.6-1 1.8-1.3-2.5-.6-4-2.6-4.2-4.6 1-.3 2.7-1.1 1.7-1.8-.6-.4-1.2.4-1.8.1 0-.5.1-1.5.1-2.3 0-3-1.6-5-4.6-5Z"/></svg></a>
+      </div>
+
+      <div class="bd-hero__note">
+        <h3 data-i18n="delivery">
+          گەهاندن بو هەمی پارێزگەهێن عیراقێ
+		  
+        </h3>
+		<h3> <a class="phone" href="tel:+9647509828338"style="text-decoration:none"><span data-i18n="phone">موبايل:</span> <bdi>07509828338</bdi></a> </h3>
+		
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-hidden="true">
+      <div class="stage-disc"></div>
+      <svg class="thread-trail" viewBox="0 0 450 460" fill="none"><path d="M5 310C80 360 35 110 110 136S200 470 320 345 475 230 410 75" stroke="#b8916d" stroke-width="1.3"/></svg>
+      <div class="hero-product-card"><img id="heroProduct" alt="" fetchpriority="high"></div>
+      <div class="stage-badge stage-badge--top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v10l-9 5-9-5V8Zm0 10 9-5M3 8l9 5v10M7.5 5.5l9 5V15"/></svg><span data-i18n="wholesale"></span></div>
+      <div class="stage-badge stage-badge--bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M2 9h5M1 12h4"/></svg><span data-i18n="iraqKurdistan"></span></div>
+      <div class="stage-swatches"><span style="--swatch:#233d55"></span><span style="--swatch:#8eaca5"></span><span style="--swatch:#ddbc92"></span><span style="--swatch:#b47f89"></span><span style="--swatch:#5d6d9b"></span></div>
+    </div>
+  </section>
+
+  <div class="service-ribbon">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M2 9h5M1 12h4"/></svg><span data-i18n="iraqKurdistan"></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v10l-9 5-9-5V8Zm0 10 9-5M3 8l9 5v10M7.5 5.5l9 5V15"/></svg><span data-i18n="wholesale"></span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 20 11-16c3-4 8-1 5 3L4 20Z"/><path d="m16 7 2-3M17 10c-4 1-7-6-11-4s-1 6 3 5"/></svg><span data-i18n="essentials"></span></div>
+  </div>
+  <main>
+    <section class="catalog" id="products">
+      <div class="catalog-header">
+        <div class="catalog-heading"><span class="section-kicker">THE COLLECTION</span><h2 data-i18n="products"></h2><p class="catalog-intro" data-i18n="choose"></p></div>
+        <div class="catalog-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="catalogSearch" class="catalog-search" type="search" data-i18n-placeholder="search" data-i18n-aria="search" aria-label="لێگەڕیان" autocomplete="off"></div>
+      </div>
+      <div id="categoryView">
+        <div class="catalog-grid" id="categoryGrid"></div>
+      </div>
+
+      <div id="itemView" hidden>
+        <button class="catalog-back"
+                id="backToCategories"
+                type="button"
+                data-i18n="back">→ ڤەگەڕە جۆران</button>
+        <h2 id="itemHeading"></h2>
+        <div class="catalog-grid" id="itemGrid"></div>
+      </div>
+    </section>
+  </main>
+  <p id="catalogEmpty" class="catalog-empty" data-i18n="noResults" hidden></p>
+  <footer class="modern-footer"><span>BD SEWING COMPANY · IRAQ &amp; KURDISTAN</span><div class="footer-socials">
+        <a class="social whatsapp"
+           href="https://wa.me/9647509828338" data-i18n-aria="whatsapp" aria-label="Whatsapp" title="Whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.7 7.7L3 21l1.8-4.3A9 9 0 1 1 21 11.5Z"/><path d="M8 7.5c-.5.4-.6 1.2-.2 2.2 1.1 3 3.1 5 6 5.8 1 .3 2-.1 2.5-1l-2.8-1.5-1 1c-1.8-.8-2.6-1.7-3.3-3.3l1-1-1.4-2.5Z" stroke-linejoin="round"/></svg></a>
+
+        <a class="social instagram"
+           href="https://www.instagram.com/bd_sewing_company/"
+           data-i18n-aria="instagram" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+
+        <a class="social facebook"
+           href="https://www.facebook.com/profile.php?id=61593183849455"
+           data-i18n-aria="facebook" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.1 22v-9.1h3.1l.5-3.6h-3.6V7c0-1 .3-1.7 1.8-1.7h1.9V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2v3.6h3.1V22Z"/></svg></a>
+
+        <a class="social tiktok"
+           href="https://www.tiktok.com/@bd_sewing_company"
+           data-i18n-aria="tiktok" aria-label="Tiktok" title="Tiktok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 2h-3.3v13.8a2.8 2.8 0 1 1-2.4-2.7V9.7a6.2 6.2 0 1 0 5.7 6.2V8.6A8.3 8.3 0 0 0 20 10V6.6A5.3 5.3 0 0 1 15 2Z"/></svg></a>
+
+        <a class="social snapchat"
+           href="https://snapchat.com/t/SnuI0hqK"
+           data-i18n-aria="snapchat" aria-label="Snapchat" title="Snapchat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-3 0-4.6 2-4.6 5 0 .8.1 1.8.1 2.3-.6.3-1.2-.5-1.8-.1-1 .7.7 1.5 1.7 1.8-.2 2-1.7 4-4.2 4.6-.8.3.1 1.1 1.8 1.3l.6 1.6c1.2-.5 2-.3 3.1.5 1 .7 2 .9 3.3.9s2.3-.2 3.3-.9c1.1-.8 1.9-1 3.1-.5l.6-1.6c1.7-.2 2.6-1 1.8-1.3-2.5-.6-4-2.6-4.2-4.6 1-.3 2.7-1.1 1.7-1.8-.6-.4-1.2.4-1.8.1 0-.5.1-1.5.1-2.3 0-3-1.6-5-4.6-5Z"/></svg></a>
+      </div></footer>
+  <nav class="mobile-dock" aria-label="Navigation">
+    <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span data-i18n="home">سەرەکی</span></a>
+    <a href="#products" id="dockProducts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i18n="products">بەرهەمێن مە</span></a>
+    <a class="dock-whatsapp" href="https://wa.me/9647509828338"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.7 7.7L3 21l1.8-4.3A9 9 0 1 1 21 11.5Z"/><path d="M8 8c0 4 2 6 6 7l2-2-3-1-1 1-2-2 1-1-1-3Z"/></svg><span data-i18n="whatsapp">واتساب</span></a>
+  </nav>
+
+  <dialog class="product-dialog"
+          id="productDialog"
+          aria-labelledby="productDialogTitle">
+    <button class="product-dialog__close"
+            id="closeProductDialog"
+            type="button"
+            data-i18n-aria="close" aria-label="داخستن">×</button>
+    <h2 id="productDialogTitle"></h2>
+    <div class="product-dialog__gallery" id="productGallery"></div>
+  </dialog>
+
+  <script>
+    /*
+      ل ڤێرێ ناڤێ وێنەیێن خو بگوهۆڕە.
+      فایلێن وێنەیان ل جهێن دیارکری دابنێ؛ images/ ناڤێ فۆلدەرە.
+      محصولات دارای products بخش دیگری باز می‌کنند؛ images عکس‌ها را باز می‌کند.
+    */
+    const threadD150Image = "./bd-home-assets/threadD150Image.jpg";
+    const threadD150Colors = [{"hex": "#008A8D", "code": "215"}, {"hex": "#A71F3D", "code": "113"}, {"hex": "#E8CE08", "code": "385"}, {"hex": "#0752AA", "code": "547"}, {"hex": "#DCC2CE", "code": "1203"}, {"hex": "#292F2D", "code": "968"}, {"hex": "#762344", "code": "560"}, {"hex": "#C5C6D0", "code": "1158"}, {"hex": "#927D7D", "code": "358"}, {"hex": "#A5A1CE", "code": "191"}, {"hex": "#DCD3A6", "code": "138"}, {"hex": "#91B69E", "code": "208"}, {"hex": "#C69D12", "code": "437"}, {"hex": "#C0C2C0", "code": "353"}, {"hex": "#A8876B", "code": "431"}, {"hex": "#D8C5B5", "code": "476"}, {"hex": "#D8D3B9", "code": "452"}, {"hex": "#403481", "code": "550"}, {"hex": "#46313F", "code": "1191"}, {"hex": "#354657", "code": "339"}, {"hex": "#F3F3F1", "code": "white"}, {"hex": "#111111", "code": "black"}, {"hex": "#94717F", "code": "929"}];
+    const zipperDafnImage = "./bd-home-assets/zipperDafnImage.png";
+    const zipperDafnPDF = "./bd-home-assets/zipperDafnPDF.pdf";
+
+    const zipperDafn60Image = "./bd-home-assets/zipperDafn60Image.png";
+    const zipperDafn60PDF = "./bd-home-assets/zipperDafn60PDF.pdf";
+    const zipperDafn60Colors = [{"code": "029", "hex": "#4832B6"}, {"code": "273", "hex": "#3A4B45"}, {"code": "290", "hex": "#97603E"}, {"code": "517", "hex": "#3F463E"}, {"code": "103", "hex": "#F8F5E9"}, {"code": "130", "hex": "#937728"}, {"code": "152", "hex": "#F0B2AE"}, {"code": "154", "hex": "#D78679"}, {"code": "155", "hex": "#FFB69B"}, {"code": "162", "hex": "#DA0126"}, {"code": "148", "hex": "#C81027"}, {"code": "173", "hex": "#A33478"}, {"code": "181", "hex": "#48242F"}, {"code": "380", "hex": "#975A60"}, {"code": "223", "hex": "#263574"}, {"code": "227", "hex": "#F3FF83"}, {"code": "180", "hex": "#6D4160"}, {"code": "251", "hex": "#8AC5AD"}, {"code": "257", "hex": "#174D50"}, {"code": "266", "hex": "#5D7D57"}, {"code": "272", "hex": "#3D5A52"}, {"code": "273", "hex": "#3A4B45"}, {"code": "277", "hex": "#DCC598"}, {"code": "292", "hex": "#857359"}, {"code": "303", "hex": "#312524"}, {"code": "211", "hex": "#002250"}, {"code": "329", "hex": "#D8DDDD"}, {"code": "311", "hex": "#5A5861"}, {"code": "345", "hex": "#E4DBC8"}, {"code": "348", "hex": "#FFF9B7"}, {"code": "353", "hex": "#F9DF5C"}, {"code": "354", "hex": "#DFBE88"}, {"code": "381", "hex": "#FAC4B2"}, {"code": "387", "hex": "#D14900"}, {"code": "403", "hex": "#A1024B"}, {"code": "405", "hex": "#F1E3E5"}, {"code": "417", "hex": "#855C79"}, {"code": "419", "hex": "#744A55"}, {"code": "433", "hex": "#984333"}, {"code": "442", "hex": "#E5EEFD"}, {"code": "490", "hex": "#9B6D4A"}, {"code": "493", "hex": "#EFA678"}, {"code": "517", "hex": "#3F463E"}, {"code": "567", "hex": "#29307E"}, {"code": "651", "hex": "#998997"}, {"code": "838", "hex": "#D296B1"}, {"code": "897", "hex": "#B29F49"}, {"code": "918", "hex": "#387AE8"}, {"code": "BD116", "hex": "#902720"}, {"code": "BD137", "hex": "#C59B2C"}, {"code": "BD192", "hex": "#A99DCB"}, {"code": "BD255", "hex": "#3F93D3"}, {"code": "BD366", "hex": "#B0B1B0"}, {"code": "BD465", "hex": "#A26F4F"}, {"code": "101", "hex": "#F7F7F5"}, {"code": "322", "hex": "#151519"}, {"code": "C169", "hex": "#414858"}, {"code": "211", "hex": "#002250"}];
+    const zipperDafnColors = [{"code": "651", "hex": "#998997"}, {"code": "211", "hex": "#002250"}, {"code": "213", "hex": "#546BD7"}, {"code": "433", "hex": "#984333"}, {"code": "442", "hex": "#E5EEFD"}, {"code": "BD465", "hex": "#A26F4F"}, {"code": "490", "hex": "#9B6D4A"}, {"code": "493", "hex": "#EFA678"}, {"code": "517", "hex": "#3F463E"}, {"code": "567", "hex": "#29307E"}, {"code": "BD366", "hex": "#B0B1B0"}, {"code": "381", "hex": "#FAC4B2"}, {"code": "387", "hex": "#D14900"}, {"code": "403", "hex": "#A1024B"}, {"code": "405", "hex": "#F1E3E5"}, {"code": "417", "hex": "#855C79"}, {"code": "419", "hex": "#744A55"}, {"code": "311", "hex": "#5A5861"}, {"code": "329", "hex": "#D8DDDD"}, {"code": "330", "hex": "#151827"}, {"code": "345", "hex": "#E4DBC8"}, {"code": "348", "hex": "#FFF9B7"}, {"code": "353", "hex": "#F9DF5C"}, {"code": "354", "hex": "#DFBE88"}, {"code": "257", "hex": "#174D50"}, {"code": "266", "hex": "#5D7D57"}, {"code": "272", "hex": "#3D5A52"}, {"code": "273", "hex": "#3A4B45"}, {"code": "277", "hex": "#DCC598"}, {"code": "292", "hex": "#857359"}, {"code": "303", "hex": "#312524"}, {"code": "223", "hex": "#263574"}, {"code": "BD223", "hex": "#2F4A46"}, {"code": "227", "hex": "#F3FF83"}, {"code": "230", "hex": "#DDFF78"}, {"code": "251", "hex": "#8AC5AD"}, {"code": "BD255", "hex": "#3F93D3"}, {"code": "162", "hex": "#DA0126"}, {"code": "C169", "hex": "#414858"}, {"code": "171", "hex": "#7B62D9"}, {"code": "173", "hex": "#A33478"}, {"code": "181", "hex": "#48242F"}, {"code": "BD192", "hex": "#A99DCB"}, {"code": "213", "hex": "#546BD7"}, {"code": "290", "hex": "#97603E"}, {"code": "517", "hex": "#3F463E"}, {"code": "103", "hex": "#F8F5E9"}, {"code": "BD116", "hex": "#902720"}, {"code": "130", "hex": "#937728"}, {"code": "BD137", "hex": "#C59B2C"}, {"code": "152", "hex": "#F0B2AE"}, {"code": "154", "hex": "#D78679"}, {"code": "322", "hex": "#151519"}, {"code": "101", "hex": "#F7F7F5"}, {"code": "565", "hex": "#363581"}];
+    const zipper50Image = "./bd-home-assets/zipper50Image.png";
+    const zipper50PDF = "./bd-home-assets/zipper50PDF.pdf";
+    const zipper50Colors = [{"code": "101", "hex": "#F7F7F5"}, {"code": "C169", "hex": "#414858"}, {"code": "330", "hex": "#151827"}, {"code": "311", "hex": "#5A5861"}, {"code": "277", "hex": "#DCC598"}, {"code": "303", "hex": "#312524"}, {"code": "322", "hex": "#151519"}];
+    const zipperNo4Image = "./bd-home-assets/zipperNo4Image.png";
+    const zipperNo4PDF = "./bd-home-assets/zipperNo4PDF.pdf";
+    const zipperNo4Colors = [{"code": "322", "hex": "#151519"}, {"code": "C169", "hex": "#414858"}, {"code": "328", "hex": "#33322C"}, {"code": "308", "hex": "#A08B6D"}, {"code": "311", "hex": "#5A5861"}, {"code": "303", "hex": "#312524"}];
+    const zipperNo3Image = "./bd-home-assets/zipperNo3Image.png";
+    const zipperNo3PDF = "./bd-home-assets/zipperNo3PDF.pdf";
+    const zipperNo3Colors = [{"code": "302", "hex": "#625959"}, {"code": "303", "hex": "#312524"}, {"code": "300", "hex": "#602B00"}, {"code": "322", "hex": "#151519"}, {"code": "292", "hex": "#857359"}, {"code": "101", "hex": "#F7F7F5"}, {"code": "277", "hex": "#DCC598"}, {"code": "529", "hex": "#8D92A1"}, {"code": "C169", "hex": "#414858"}, {"code": "330", "hex": "#151827"}, {"code": "328", "hex": "#33322C"}, {"code": "311", "hex": "#5A5861"}, {"code": "BD374", "hex": "#414247"}];
+    const zipper20Image = "./bd-home-assets/zipper20Image.png";
+    const zipper20PDF = "./bd-home-assets/zipper20PDF.pdf";
+    const zipper20Colors = [{"code": "330", "hex": "#151827"}, {"code": "297", "hex": "#726151"}, {"code": "308", "hex": "#A08B6D"}, {"code": "310", "hex": "#C3BFBE"}, {"code": "C169", "hex": "#414858"}, {"code": "304", "hex": "#151212"}, {"code": "316", "hex": "#79849B"}, {"code": "312", "hex": "#0E0A17"}, {"code": "322", "hex": "#151519"}];
+    const zipper80Image = "./bd-home-assets/zipper80Image.png";
+    const zipper80PDF = "./bd-home-assets/zipper80PDF.pdf";
+    const zipper80Colors = [{"code": "322", "hex": "#151519"}, {"code": "101", "hex": "#F7F7F5"}, {"code": "162", "hex": "#DA0126"}, {"code": "163", "hex": "#511011"}, {"code": "C169", "hex": "#414858"}, {"code": "181", "hex": "#48242F"}, {"code": "277", "hex": "#DCC598"}, {"code": "290", "hex": "#97603E"}, {"code": "292", "hex": "#857359"}, {"code": "296", "hex": "#B4B190"}, {"code": "297", "hex": "#726151"}, {"code": "300", "hex": "#602B00"}, {"code": "303", "hex": "#312524"}, {"code": "304", "hex": "#151212"}, {"code": "311", "hex": "#5A5861"}, {"code": "327", "hex": "#56594C"}, {"code": "328", "hex": "#33322C"}, {"code": "330", "hex": "#151827"}, {"code": "516", "hex": "#2D2B20"}, {"code": "523", "hex": "#959999"}];
+    const zipper85Image = "./bd-home-assets/zipper85Image.png";
+    const zipper85PDF = "./bd-home-assets/zipper85PDF.pdf";
+    const zipperPreviewImage = "./bd-home-assets/zipperPreviewImage.png";
+    const zipperPreviewPDF = "./bd-home-assets/zipperPreviewPDF.pdf";
+    const zipperPreviewColors = [{"code": "328", "hex": "#33322c"}, {"code": "101", "hex": "#f7f7f5"}, {"code": "322", "hex": "#151519"}, {"code": "295", "hex": "#b79b7d"}, {"code": "302", "hex": "#625959"}, {"code": "277", "hex": "#dcc598"}, {"code": "289", "hex": "#a37e5a"}, {"code": "290", "hex": "#97603e"}, {"code": "291", "hex": "#ebddc5"}, {"code": "293", "hex": "#926e57"}, {"code": "296", "hex": "#b4b190"}, {"code": "297", "hex": "#726151"}, {"code": "299", "hex": "#50352b"}, {"code": "301", "hex": "#83645e"}, {"code": "303", "hex": "#312524"}, {"code": "307", "hex": "#e6e0d5"}, {"code": "308", "hex": "#a08b6d"}, {"code": "310", "hex": "#c3bfbe"}, {"code": "311", "hex": "#5a5861"}, {"code": "326", "hex": "#74736c"}, {"code": "330", "hex": "#151827"}, {"code": "498", "hex": "#684745"}, {"code": "499", "hex": "#514634"}, {"code": "503", "hex": "#9c925a"}, {"code": "527", "hex": "#858b8c"}, {"code": "563", "hex": "#6175bc"}, {"code": "Dark Coffee", "hex": "#746B58"}, {"code": "Light Coffee", "hex": "#918577"}, {"code": "C169", "hex": "#414858"}, {"code": "BD374", "hex": "#414247"}, {"code": "BD492", "hex": "#392628"}, {"code": "BD494", "hex": "#514331"}, {"code": "BD496", "hex": "#302321"}, {"code": "BD866", "hex": "#A47749"}, {"code": "BD867", "hex": "#89643E"}, {"code": "BD968", "hex": "#827657"}, {"code": "BD999", "hex": "#414F49"}, {"code": "BD1179", "hex": "#777459"}, {"code": "BD1186", "hex": "#827064"}, {"code": "BD1298", "hex": "#786451"}];
+    const threadBD3000Image = "./bd-home-assets/threadBD3000Image.png";
+    const threadBD3000Colors = [{"code": "101", "hex": "#A0715B"}, {"code": "102", "hex": "#B36761"}, {"code": "103", "hex": "#BA5959"}, {"code": "104", "hex": "#CB644E"}, {"code": "105", "hex": "#AB3138"}, {"code": "106", "hex": "#861A14"}, {"code": "107", "hex": "#A32815"}, {"code": "108", "hex": "#89140B"}, {"code": "109", "hex": "#A71B1B"}, {"code": "110", "hex": "#830603"}, {"code": "111", "hex": "#620B08"}, {"code": "112", "hex": "#540505"}, {"code": "113", "hex": "#4F0407"}, {"code": "114", "hex": "#470307"}, {"code": "115", "hex": "#400307"}, {"code": "116", "hex": "#3E0709"}, {"code": "117", "hex": "#4C0512"}, {"code": "118", "hex": "#3C030A"}, {"code": "119", "hex": "#430810"}, {"code": "120", "hex": "#411019"}, {"code": "121", "hex": "#3B0C13"}, {"code": "122", "hex": "#30080D"}, {"code": "123", "hex": "#27080F"}, {"code": "124", "hex": "#250910"}, {"code": "125", "hex": "#260A12"}, {"code": "126", "hex": "#CDCAAF"}, {"code": "127", "hex": "#CAC4A7"}, {"code": "128", "hex": "#D4CEB9"}, {"code": "129", "hex": "#D2C891"}, {"code": "130", "hex": "#BD9829"}, {"code": "131", "hex": "#DFB449"}, {"code": "132", "hex": "#DDC374"}, {"code": "133", "hex": "#C2A437"}, {"code": "134", "hex": "#D5C25B"}, {"code": "135", "hex": "#B58216"}, {"code": "136", "hex": "#AB822B"}, {"code": "137", "hex": "#533807"}, {"code": "138", "hex": "#B29454"}, {"code": "139", "hex": "#A76502"}, {"code": "140", "hex": "#A26206"}, {"code": "141", "hex": "#7B5613"}, {"code": "142", "hex": "#A86C05"}, {"code": "143", "hex": "#94540B"}, {"code": "144", "hex": "#A65809"}, {"code": "145", "hex": "#923A0D"}, {"code": "146", "hex": "#7F3910"}, {"code": "147", "hex": "#81370D"}, {"code": "148", "hex": "#6D1E0A"}, {"code": "149", "hex": "#631F07"}, {"code": "150", "hex": "#490C07"}, {"code": "151", "hex": "#BA9A9D"}, {"code": "152", "hex": "#C9949E"}, {"code": "153", "hex": "#78464C"}, {"code": "154", "hex": "#C27B83"}, {"code": "155", "hex": "#BA727C"}, {"code": "156", "hex": "#B25E70"}, {"code": "157", "hex": "#A44F64"}, {"code": "158", "hex": "#B75273"}, {"code": "159", "hex": "#BC5877"}, {"code": "160", "hex": "#C5606B"}, {"code": "161", "hex": "#BA4860"}, {"code": "162", "hex": "#761521"}, {"code": "163", "hex": "#8D344D"}, {"code": "164", "hex": "#983852"}, {"code": "165", "hex": "#75213A"}, {"code": "166", "hex": "#641E2E"}, {"code": "167", "hex": "#832741"}, {"code": "168", "hex": "#4A0211"}, {"code": "169", "hex": "#440513"}, {"code": "170", "hex": "#78315B"}, {"code": "171", "hex": "#571342"}, {"code": "172", "hex": "#260D1D"}, {"code": "173", "hex": "#18050F"}, {"code": "174", "hex": "#08050B"}, {"code": "175", "hex": "#050509"}, {"code": "176", "hex": "#A98691"}, {"code": "177", "hex": "#B088A7"}, {"code": "178", "hex": "#564567"}, {"code": "179", "hex": "#564168"}, {"code": "180", "hex": "#260D2C"}, {"code": "181", "hex": "#2C1535"}, {"code": "182", "hex": "#1F0D2C"}, {"code": "183", "hex": "#38284E"}, {"code": "184", "hex": "#231C2C"}, {"code": "185", "hex": "#31282F"}, {"code": "186", "hex": "#16141B"}, {"code": "187", "hex": "#202A51"}, {"code": "188", "hex": "#0D1839"}, {"code": "189", "hex": "#8D92AE"}, {"code": "190", "hex": "#525070"}, {"code": "191", "hex": "#AA9FB8"}, {"code": "192", "hex": "#8E85AA"}, {"code": "193", "hex": "#6E6486"}, {"code": "194", "hex": "#998BAF"}, {"code": "195", "hex": "#8C769D"}, {"code": "196", "hex": "#6D659A"}, {"code": "197", "hex": "#7E74A0"}, {"code": "198", "hex": "#7A6C97"}, {"code": "199", "hex": "#3A3360"}, {"code": "200", "hex": "#433B66"}, {"code": "201", "hex": "#D5F153"}, {"code": "202", "hex": "#98C74C"}, {"code": "203", "hex": "#73AC5A"}, {"code": "204", "hex": "#4E8B41"}, {"code": "205", "hex": "#4E772B"}, {"code": "206", "hex": "#627B44"}, {"code": "207", "hex": "#648B4E"}, {"code": "208", "hex": "#607A51"}, {"code": "209", "hex": "#3E8C60"}, {"code": "210", "hex": "#266C2A"}, {"code": "211", "hex": "#175C30"}, {"code": "212", "hex": "#2C6644"}, {"code": "213", "hex": "#175C38"}, {"code": "214", "hex": "#176241"}, {"code": "215", "hex": "#0D4C23"}, {"code": "216", "hex": "#3C5641"}, {"code": "217", "hex": "#14432C"}, {"code": "218", "hex": "#0F4B3C"}, {"code": "219", "hex": "#0E4A21"}, {"code": "220", "hex": "#142E29"}, {"code": "221", "hex": "#182B25"}, {"code": "222", "hex": "#1B392D"}, {"code": "223", "hex": "#0B211E"}, {"code": "224", "hex": "#14272C"}, {"code": "225", "hex": "#12252A"}, {"code": "226", "hex": "#BDCDBD"}, {"code": "227", "hex": "#B3C5B7"}, {"code": "228", "hex": "#8AC3B2"}, {"code": "229", "hex": "#93C8B8"}, {"code": "230", "hex": "#9BC5C1"}, {"code": "231", "hex": "#6DB4AF"}, {"code": "232", "hex": "#4DA1A9"}, {"code": "233", "hex": "#1A7B80"}, {"code": "234", "hex": "#1E7478"}, {"code": "235", "hex": "#1B6E59"}, {"code": "236", "hex": "#54A891"}, {"code": "237", "hex": "#469476"}, {"code": "238", "hex": "#3A8A82"}, {"code": "239", "hex": "#3F6E5E"}, {"code": "240", "hex": "#3D6754"}, {"code": "241", "hex": "#1A778D"}, {"code": "242", "hex": "#146D66"}, {"code": "243", "hex": "#115E53"}, {"code": "244", "hex": "#0F5B5B"}, {"code": "245", "hex": "#105552"}, {"code": "246", "hex": "#1C5E55"}, {"code": "247", "hex": "#2B5933"}, {"code": "248", "hex": "#3D6065"}, {"code": "249", "hex": "#0F3844"}, {"code": "250", "hex": "#0E3043"}, {"code": "251", "hex": "#74B5C9"}, {"code": "252", "hex": "#7FBDD1"}, {"code": "253", "hex": "#64B0CC"}, {"code": "254", "hex": "#58AAD7"}, {"code": "255", "hex": "#2B89C4"}, {"code": "256", "hex": "#3187BC"}, {"code": "257", "hex": "#308FC1"}, {"code": "258", "hex": "#399AC2"}, {"code": "259", "hex": "#0D6FA9"}, {"code": "260", "hex": "#076685"}, {"code": "261", "hex": "#0D6F91"}, {"code": "262", "hex": "#1E6C73"}, {"code": "263", "hex": "#166CA6"}, {"code": "264", "hex": "#146BA8"}, {"code": "265", "hex": "#145076"}, {"code": "266", "hex": "#204A65"}, {"code": "267", "hex": "#054058"}, {"code": "268", "hex": "#0D486A"}, {"code": "269", "hex": "#0C586E"}, {"code": "270", "hex": "#1E4C6C"}, {"code": "271", "hex": "#14485D"}, {"code": "272", "hex": "#072229"}, {"code": "273", "hex": "#0F2F3F"}, {"code": "274", "hex": "#132935"}, {"code": "275", "hex": "#12212E"}, {"code": "276", "hex": "#ADC0C3"}, {"code": "277", "hex": "#A7C0C2"}, {"code": "278", "hex": "#91ABB3"}, {"code": "279", "hex": "#627783"}, {"code": "280", "hex": "#557B99"}, {"code": "281", "hex": "#5991BF"}, {"code": "282", "hex": "#5C92C4"}, {"code": "283", "hex": "#3D6995"}, {"code": "284", "hex": "#3973B2"}, {"code": "285", "hex": "#185497"}, {"code": "286", "hex": "#0A3263"}, {"code": "287", "hex": "#08407B"}, {"code": "288", "hex": "#011952"}, {"code": "289", "hex": "#03255C"}, {"code": "290", "hex": "#033776"}, {"code": "291", "hex": "#073B73"}, {"code": "292", "hex": "#022A6A"}, {"code": "293", "hex": "#0F2B62"}, {"code": "294", "hex": "#051C50"}, {"code": "295", "hex": "#051334"}, {"code": "296", "hex": "#030C2C"}, {"code": "297", "hex": "#020827"}, {"code": "298", "hex": "#122745"}, {"code": "299", "hex": "#173555"}, {"code": "300", "hex": "#0E1F2F"}, {"code": "301", "hex": "#D6D6D7"}, {"code": "302", "hex": "#BFC1BD"}, {"code": "303", "hex": "#A9BAC1"}, {"code": "304", "hex": "#C8C9C3"}, {"code": "305", "hex": "#A4B6B5"}, {"code": "306", "hex": "#7A949E"}, {"code": "307", "hex": "#467BAC"}, {"code": "308", "hex": "#5885B3"}, {"code": "309", "hex": "#516C96"}, {"code": "310", "hex": "#51677D"}, {"code": "311", "hex": "#627584"}, {"code": "312", "hex": "#294160"}, {"code": "313", "hex": "#304A68"}, {"code": "314", "hex": "#1A4072"}, {"code": "315", "hex": "#083770"}, {"code": "316", "hex": "#073B73"}, {"code": "317", "hex": "#123047"}, {"code": "318", "hex": "#16334A"}, {"code": "319", "hex": "#08204C"}, {"code": "320", "hex": "#070F2A"}, {"code": "321", "hex": "#060E26"}, {"code": "322", "hex": "#171F32"}, {"code": "323", "hex": "#050A1D"}, {"code": "324", "hex": "#111920"}, {"code": "325", "hex": "#0C1116"}, {"code": "326", "hex": "#678CBA"}, {"code": "327", "hex": "#5C80AC"}, {"code": "328", "hex": "#6A8EBA"}, {"code": "329", "hex": "#556694"}, {"code": "330", "hex": "#405486"}, {"code": "331", "hex": "#455E99"}, {"code": "332", "hex": "#244883"}, {"code": "333", "hex": "#253048"}, {"code": "334", "hex": "#5A636D"}, {"code": "335", "hex": "#474B4A"}, {"code": "336", "hex": "#575B5E"}, {"code": "337", "hex": "#636C73"}, {"code": "338", "hex": "#3F4247"}, {"code": "339", "hex": "#3A3E47"}, {"code": "340", "hex": "#717F85"}, {"code": "341", "hex": "#4D5358"}, {"code": "342", "hex": "#57616B"}, {"code": "343", "hex": "#5E6C78"}, {"code": "344", "hex": "#2B353A"}, {"code": "345", "hex": "#253035"}, {"code": "346", "hex": "#212A2F"}, {"code": "347", "hex": "#44494E"}, {"code": "348", "hex": "#233140"}, {"code": "349", "hex": "#162B3F"}, {"code": "350", "hex": "#2F3E4E"}, {"code": "351", "hex": "#C0BAA5"}, {"code": "352", "hex": "#ACACA2"}, {"code": "353", "hex": "#ADA69A"}, {"code": "354", "hex": "#B2A899"}, {"code": "355", "hex": "#696C63"}, {"code": "356", "hex": "#A9A79E"}, {"code": "357", "hex": "#636660"}, {"code": "358", "hex": "#746959"}, {"code": "359", "hex": "#7E6F60"}, {"code": "360", "hex": "#8A7B62"}, {"code": "361", "hex": "#5C5548"}, {"code": "362", "hex": "#4E4C45"}, {"code": "363", "hex": "#3A3429"}, {"code": "364", "hex": "#525051"}, {"code": "365", "hex": "#899090"}, {"code": "366", "hex": "#818784"}, {"code": "367", "hex": "#B6BABD"}, {"code": "368", "hex": "#6B7074"}, {"code": "369", "hex": "#3D4749"}, {"code": "370", "hex": "#414A4C"}, {"code": "371", "hex": "#576369"}, {"code": "372", "hex": "#1D303B"}, {"code": "373", "hex": "#1B2125"}, {"code": "374", "hex": "#333940"}, {"code": "375", "hex": "#22262D"}, {"code": "376", "hex": "#C5C1AE"}, {"code": "377", "hex": "#C6C4B8"}, {"code": "378", "hex": "#D0CF9A"}, {"code": "379", "hex": "#D0CF9B"}, {"code": "380", "hex": "#D0CA4B"}, {"code": "381", "hex": "#D5D04F"}, {"code": "382", "hex": "#D1CD0D"}, {"code": "383", "hex": "#C6BE39"}, {"code": "384", "hex": "#CEB501"}, {"code": "385", "hex": "#C69A03"}, {"code": "386", "hex": "#5C541D"}, {"code": "387", "hex": "#60643D"}, {"code": "388", "hex": "#4B5930"}, {"code": "389", "hex": "#5A5538"}, {"code": "390", "hex": "#696448"}, {"code": "391", "hex": "#555342"}, {"code": "392", "hex": "#423A14"}, {"code": "393", "hex": "#424436"}, {"code": "394", "hex": "#42412F"}, {"code": "395", "hex": "#423B24"}, {"code": "396", "hex": "#423929"}, {"code": "397", "hex": "#473F2F"}, {"code": "398", "hex": "#463B2C"}, {"code": "399", "hex": "#3A3026"}, {"code": "400", "hex": "#2F2A23"}, {"code": "401", "hex": "#B8C8C5"}, {"code": "402", "hex": "#A5AE98"}, {"code": "403", "hex": "#CED7B8"}, {"code": "404", "hex": "#C0CFBA"}, {"code": "405", "hex": "#78BA9E"}, {"code": "406", "hex": "#8DA49F"}, {"code": "407", "hex": "#5E6E6F"}, {"code": "408", "hex": "#666C52"}, {"code": "409", "hex": "#6F7E75"}, {"code": "410", "hex": "#324238"}, {"code": "411", "hex": "#344441"}, {"code": "412", "hex": "#8A8049"}, {"code": "413", "hex": "#7B7B58"}, {"code": "414", "hex": "#918A6C"}, {"code": "415", "hex": "#85846A"}, {"code": "416", "hex": "#5A5841"}, {"code": "417", "hex": "#333C25"}, {"code": "418", "hex": "#494F24"}, {"code": "419", "hex": "#3E4936"}, {"code": "420", "hex": "#3D4025"}, {"code": "421", "hex": "#484C32"}, {"code": "422", "hex": "#595D47"}, {"code": "423", "hex": "#383B29"}, {"code": "424", "hex": "#413E2C"}, {"code": "425", "hex": "#A19B8C"}, {"code": "426", "hex": "#907854"}, {"code": "427", "hex": "#776950"}, {"code": "428", "hex": "#70624E"}, {"code": "429", "hex": "#66553F"}, {"code": "430", "hex": "#705F3F"}, {"code": "431", "hex": "#846A45"}, {"code": "432", "hex": "#8C7A5B"}, {"code": "433", "hex": "#6C5B2D"}, {"code": "434", "hex": "#7C6835"}, {"code": "435", "hex": "#7B602D"}, {"code": "436", "hex": "#8D6D2E"}, {"code": "437", "hex": "#7C561C"}, {"code": "438", "hex": "#705220"}, {"code": "439", "hex": "#90561F"}, {"code": "440", "hex": "#A15F20"}, {"code": "441", "hex": "#946422"}, {"code": "442", "hex": "#6A481C"}, {"code": "443", "hex": "#6E5634"}, {"code": "444", "hex": "#925920"}, {"code": "445", "hex": "#925428"}, {"code": "446", "hex": "#B59086"}, {"code": "447", "hex": "#954B1D"}, {"code": "448", "hex": "#924828"}, {"code": "449", "hex": "#551A16"}, {"code": "450", "hex": "#A38680"}, {"code": "451", "hex": "#A99E86"}, {"code": "452", "hex": "#A4987E"}, {"code": "453", "hex": "#D3CAB2"}, {"code": "454", "hex": "#C4B594"}, {"code": "455", "hex": "#A79268"}, {"code": "456", "hex": "#AB9878"}, {"code": "457", "hex": "#AD9474"}, {"code": "458", "hex": "#CAA470"}, {"code": "459", "hex": "#AF894C"}, {"code": "460", "hex": "#CB9A75"}, {"code": "461", "hex": "#E1AF92"}, {"code": "462", "hex": "#DFA179"}, {"code": "463", "hex": "#D68667"}, {"code": "464", "hex": "#947968"}, {"code": "465", "hex": "#7E6C5C"}, {"code": "466", "hex": "#694B39"}, {"code": "467", "hex": "#755343"}, {"code": "468", "hex": "#8A675C"}, {"code": "469", "hex": "#623D32"}, {"code": "470", "hex": "#B4767E"}, {"code": "471", "hex": "#A9655C"}, {"code": "472", "hex": "#9E6266"}, {"code": "473", "hex": "#5E2E2E"}, {"code": "474", "hex": "#683E42"}, {"code": "475", "hex": "#5B3235"}, {"code": "476", "hex": "#B49674"}, {"code": "477", "hex": "#A9886C"}, {"code": "478", "hex": "#796546"}, {"code": "479", "hex": "#7D684A"}, {"code": "480", "hex": "#715534"}, {"code": "481", "hex": "#6E4C2A"}, {"code": "482", "hex": "#5A4143"}, {"code": "483", "hex": "#594240"}, {"code": "484", "hex": "#4D3F3A"}, {"code": "485", "hex": "#4A3330"}, {"code": "486", "hex": "#573D29"}, {"code": "487", "hex": "#685A52"}, {"code": "488", "hex": "#442918"}, {"code": "489", "hex": "#41251A"}, {"code": "490", "hex": "#432E1C"}, {"code": "491", "hex": "#382A17"}, {"code": "492", "hex": "#261D17"}, {"code": "493", "hex": "#2B2018"}, {"code": "494", "hex": "#362D22"}, {"code": "495", "hex": "#28201A"}, {"code": "496", "hex": "#1B181A"}, {"code": "497", "hex": "#282221"}, {"code": "498", "hex": "#181819"}, {"code": "499", "hex": "#181A1E"}, {"code": "500", "hex": "#212226"}, {"code": "501", "hex": "#E1DDD4"}, {"code": "502", "hex": "#E0D9C1"}, {"code": "503", "hex": "#DAD2B7"}, {"code": "504", "hex": "#97846D"}, {"code": "505", "hex": "#ADA18C"}, {"code": "506", "hex": "#BAA47C"}, {"code": "507", "hex": "#D4B390"}, {"code": "508", "hex": "#A18D68"}, {"code": "509", "hex": "#6D5D37"}, {"code": "510", "hex": "#836F56"}, {"code": "511", "hex": "#85744D"}, {"code": "512", "hex": "#9B6B42"}, {"code": "513", "hex": "#726D5A"}, {"code": "514", "hex": "#725E40"}, {"code": "515", "hex": "#6A5A45"}, {"code": "516", "hex": "#574322"}, {"code": "517", "hex": "#6C5E45"}, {"code": "518", "hex": "#5E5133"}, {"code": "519", "hex": "#544528"}, {"code": "520", "hex": "#452C18"}, {"code": "521", "hex": "#4A341D"}, {"code": "522", "hex": "#2C231E"}, {"code": "523", "hex": "#35271B"}, {"code": "524", "hex": "#231817"}, {"code": "525", "hex": "#2A2722"}, {"code": "526", "hex": "#419692"}, {"code": "527", "hex": "#509876"}, {"code": "528", "hex": "#5B8A56"}, {"code": "529", "hex": "#4B665D"}, {"code": "530", "hex": "#0E654E"}, {"code": "531", "hex": "#2D8071"}, {"code": "532", "hex": "#0C5463"}, {"code": "533", "hex": "#0B3731"}, {"code": "534", "hex": "#0C2F2C"}, {"code": "535", "hex": "#122C2F"}, {"code": "536", "hex": "#0F242A"}, {"code": "537", "hex": "#0C4163"}, {"code": "538", "hex": "#163750"}, {"code": "539", "hex": "#1A3851"}, {"code": "540", "hex": "#7C9EC1"}, {"code": "541", "hex": "#80AACC"}, {"code": "542", "hex": "#6A8BBD"}, {"code": "543", "hex": "#3061A5"}, {"code": "544", "hex": "#2E3F65"}, {"code": "545", "hex": "#3B4C5F"}, {"code": "546", "hex": "#223652"}, {"code": "547", "hex": "#0E397D"}, {"code": "548", "hex": "#03246A"}, {"code": "549", "hex": "#021769"}, {"code": "550", "hex": "#271B4B"}, {"code": "551", "hex": "#DFDB9F"}, {"code": "552", "hex": "#E8D46F"}, {"code": "553", "hex": "#C15D07"}, {"code": "554", "hex": "#AB7B7E"}, {"code": "555", "hex": "#E0979E"}, {"code": "556", "hex": "#1B4460"}, {"code": "557", "hex": "#AE5352"}, {"code": "558", "hex": "#592A39"}, {"code": "559", "hex": "#782B2B"}, {"code": "560", "hex": "#4E0C12"}, {"code": "561", "hex": "#482D28"}, {"code": "562", "hex": "#5D4346"}, {"code": "563", "hex": "#9BA19D"}, {"code": "564", "hex": "#898D8A"}, {"code": "565", "hex": "#959A94"}, {"code": "566", "hex": "#837A6D"}, {"code": "567", "hex": "#95907D"}, {"code": "568", "hex": "#7E8279"}, {"code": "569", "hex": "#6B6B5B"}, {"code": "570", "hex": "#737263"}, {"code": "571", "hex": "#6B6554"}, {"code": "572", "hex": "#5D5248"}, {"code": "573", "hex": "#2C3439"}, {"code": "574", "hex": "#272926"}, {"code": "575", "hex": "#1E1E1B"}, {"code": "576", "hex": "#66736F"}, {"code": "577", "hex": "#677473"}, {"code": "578", "hex": "#606D6C"}, {"code": "579", "hex": "#475A65"}, {"code": "580", "hex": "#39515E"}, {"code": "581", "hex": "#3A4851"}, {"code": "582", "hex": "#576167"}, {"code": "583", "hex": "#39464D"}, {"code": "584", "hex": "#52595A"}, {"code": "585", "hex": "#30373C"}, {"code": "586", "hex": "#5F665B"}, {"code": "587", "hex": "#4D5449"}, {"code": "588", "hex": "#585A50"}, {"code": "589", "hex": "#53544C"}, {"code": "590", "hex": "#252C25"}, {"code": "591", "hex": "#16221E"}, {"code": "592", "hex": "#475555"}, {"code": "593", "hex": "#283434"}, {"code": "594", "hex": "#484D4B"}, {"code": "595", "hex": "#363B35"}, {"code": "596", "hex": "#32352A"}, {"code": "597", "hex": "#353B3B"}, {"code": "598", "hex": "#0A1A27"}, {"code": "599", "hex": "#0C1D2A"}, {"code": "600", "hex": "#0D1118"}, {"code": "601", "hex": "#E1D7CA"}, {"code": "602", "hex": "#E5A1B3"}, {"code": "603", "hex": "#D38297"}, {"code": "604", "hex": "#D1869C"}, {"code": "605", "hex": "#C66A87"}, {"code": "606", "hex": "#DC5E7E"}, {"code": "607", "hex": "#DE5A61"}, {"code": "608", "hex": "#F7697F"}, {"code": "609", "hex": "#C94045"}, {"code": "610", "hex": "#A2191C"}, {"code": "611", "hex": "#9F080F"}, {"code": "612", "hex": "#A0160F"}, {"code": "613", "hex": "#70050C"}, {"code": "614", "hex": "#B2496D"}, {"code": "615", "hex": "#B73D62"}, {"code": "616", "hex": "#A63758"}, {"code": "617", "hex": "#7D1E3E"}, {"code": "618", "hex": "#AB274A"}, {"code": "619", "hex": "#C3274E"}, {"code": "620", "hex": "#C33052"}, {"code": "621", "hex": "#A30D39"}, {"code": "622", "hex": "#79282F"}, {"code": "623", "hex": "#791426"}, {"code": "624", "hex": "#6F0C14"}, {"code": "625", "hex": "#701422"}, {"code": "626", "hex": "#CFAED1"}, {"code": "627", "hex": "#B482C2"}, {"code": "628", "hex": "#B278BD"}, {"code": "629", "hex": "#AA6D8A"}, {"code": "630", "hex": "#A96F85"}, {"code": "631", "hex": "#B57697"}, {"code": "632", "hex": "#A1698B"}, {"code": "633", "hex": "#A0577A"}, {"code": "634", "hex": "#8C3B69"}, {"code": "635", "hex": "#873666"}, {"code": "636", "hex": "#951A52"}, {"code": "637", "hex": "#8F1048"}, {"code": "638", "hex": "#84405F"}, {"code": "639", "hex": "#844460"}, {"code": "640", "hex": "#82475F"}, {"code": "641", "hex": "#915A73"}, {"code": "642", "hex": "#91587E"}, {"code": "643", "hex": "#73476F"}, {"code": "644", "hex": "#6F3956"}, {"code": "645", "hex": "#764963"}, {"code": "646", "hex": "#664059"}, {"code": "647", "hex": "#5D3C63"}, {"code": "648", "hex": "#24102D"}, {"code": "649", "hex": "#2B1134"}, {"code": "650", "hex": "#3F3849"}, {"code": "651", "hex": "#847292"}, {"code": "652", "hex": "#70597A"}, {"code": "653", "hex": "#6A4D63"}, {"code": "654", "hex": "#57354A"}, {"code": "655", "hex": "#4C3345"}, {"code": "656", "hex": "#441D6E"}, {"code": "657", "hex": "#534180"}, {"code": "658", "hex": "#9E556B"}, {"code": "659", "hex": "#B15867"}, {"code": "660", "hex": "#98484C"}, {"code": "661", "hex": "#7B3037"}, {"code": "662", "hex": "#782B31"}, {"code": "663", "hex": "#52100F"}, {"code": "664", "hex": "#69363E"}, {"code": "665", "hex": "#60313C"}, {"code": "666", "hex": "#541120"}, {"code": "667", "hex": "#4F1E2B"}, {"code": "668", "hex": "#4C1D3A"}, {"code": "669", "hex": "#67165B"}, {"code": "670", "hex": "#C95321"}, {"code": "671", "hex": "#D1541A"}, {"code": "672", "hex": "#C77057"}, {"code": "673", "hex": "#8E370E"}, {"code": "674", "hex": "#B05442"}, {"code": "675", "hex": "#A45848"}, {"code": "676", "hex": "#8D78AC"}, {"code": "677", "hex": "#4F357F"}, {"code": "678", "hex": "#5C4172"}, {"code": "679", "hex": "#6D4776"}, {"code": "680", "hex": "#120D2E"}, {"code": "681", "hex": "#0A071E"}, {"code": "682", "hex": "#110C2D"}, {"code": "683", "hex": "#21224A"}, {"code": "684", "hex": "#332A3B"}, {"code": "685", "hex": "#2C1E31"}, {"code": "686", "hex": "#2A2735"}, {"code": "687", "hex": "#090612"}, {"code": "688", "hex": "#151023"}, {"code": "689", "hex": "#1A1826"}, {"code": "690", "hex": "#1C1B2A"}, {"code": "691", "hex": "#060B1F"}, {"code": "692", "hex": "#0F1A29"}, {"code": "693", "hex": "#0C0C17"}, {"code": "694", "hex": "#2C2F2A"}, {"code": "695", "hex": "#2E0B10"}, {"code": "696", "hex": "#200A0F"}, {"code": "697", "hex": "#2A1320"}, {"code": "698", "hex": "#26131F"}, {"code": "699", "hex": "#241723"}, {"code": "700", "hex": "#20131F"}, {"code": "701", "hex": "#DCCABB"}, {"code": "702", "hex": "#DCCFCC"}, {"code": "703", "hex": "#DFD2D0"}, {"code": "704", "hex": "#DFC1BC"}, {"code": "705", "hex": "#C09693"}, {"code": "706", "hex": "#C8816E"}, {"code": "707", "hex": "#B13B23"}, {"code": "708", "hex": "#D84007"}, {"code": "709", "hex": "#FA4E04"}, {"code": "710", "hex": "#F45207"}, {"code": "711", "hex": "#DC5417"}, {"code": "712", "hex": "#E25B17"}, {"code": "713", "hex": "#DB641A"}, {"code": "714", "hex": "#C44D0E"}, {"code": "715", "hex": "#C64609"}, {"code": "716", "hex": "#D7460D"}, {"code": "717", "hex": "#E04D0C"}, {"code": "718", "hex": "#F0A05D"}, {"code": "719", "hex": "#DE8863"}, {"code": "720", "hex": "#D36F42"}, {"code": "721", "hex": "#BE6029"}, {"code": "722", "hex": "#BB643E"}, {"code": "723", "hex": "#96553C"}, {"code": "724", "hex": "#8D4F37"}, {"code": "725", "hex": "#85472C"}, {"code": "726", "hex": "#C1C34F"}, {"code": "727", "hex": "#A5AF2E"}, {"code": "728", "hex": "#7C9428"}, {"code": "729", "hex": "#7F9846"}, {"code": "730", "hex": "#5D6A24"}, {"code": "731", "hex": "#434E28"}, {"code": "732", "hex": "#4B583C"}, {"code": "733", "hex": "#384B35"}, {"code": "734", "hex": "#898622"}, {"code": "735", "hex": "#B0AD28"}, {"code": "736", "hex": "#ACA924"}, {"code": "737", "hex": "#ACA631"}, {"code": "738", "hex": "#A9A584"}, {"code": "739", "hex": "#8B8A65"}, {"code": "740", "hex": "#838559"}, {"code": "741", "hex": "#9C9B5A"}, {"code": "742", "hex": "#8F9354"}, {"code": "743", "hex": "#828148"}, {"code": "744", "hex": "#535115"}, {"code": "745", "hex": "#686123"}, {"code": "746", "hex": "#544617"}, {"code": "747", "hex": "#4E421D"}, {"code": "748", "hex": "#222B21"}, {"code": "749", "hex": "#212D34"}, {"code": "750", "hex": "#263138"}, {"code": "751", "hex": "#A8BB7B"}, {"code": "752", "hex": "#A2BF71"}, {"code": "753", "hex": "#A2C966"}, {"code": "754", "hex": "#9EC655"}, {"code": "755", "hex": "#96C171"}, {"code": "756", "hex": "#84AD64"}, {"code": "757", "hex": "#95DE5B"}, {"code": "758", "hex": "#A0D941"}, {"code": "759", "hex": "#71AB3B"}, {"code": "760", "hex": "#528A32"}, {"code": "761", "hex": "#4F9340"}, {"code": "762", "hex": "#638E5E"}, {"code": "763", "hex": "#96AA79"}, {"code": "764", "hex": "#9CA779"}, {"code": "765", "hex": "#8B9F84"}, {"code": "766", "hex": "#677D70"}, {"code": "767", "hex": "#606F55"}, {"code": "768", "hex": "#708258"}, {"code": "769", "hex": "#708454"}, {"code": "770", "hex": "#165637"}, {"code": "771", "hex": "#304834"}, {"code": "772", "hex": "#102729"}, {"code": "773", "hex": "#13282C"}, {"code": "774", "hex": "#0E232D"}, {"code": "775", "hex": "#202925"}, {"code": "776", "hex": "#7DA4B0"}, {"code": "777", "hex": "#629DAA"}, {"code": "778", "hex": "#588993"}, {"code": "779", "hex": "#378599"}, {"code": "780", "hex": "#288199"}, {"code": "781", "hex": "#1D7486"}, {"code": "782", "hex": "#2B7B85"}, {"code": "783", "hex": "#599598"}, {"code": "784", "hex": "#45797F"}, {"code": "785", "hex": "#2A6C77"}, {"code": "786", "hex": "#256970"}, {"code": "787", "hex": "#306767"}, {"code": "788", "hex": "#25585E"}, {"code": "789", "hex": "#1F525C"}, {"code": "790", "hex": "#07353C"}, {"code": "791", "hex": "#1E4353"}, {"code": "792", "hex": "#314D5E"}, {"code": "793", "hex": "#4387A2"}, {"code": "794", "hex": "#2E85A4"}, {"code": "795", "hex": "#227B9C"}, {"code": "796", "hex": "#1C7298"}, {"code": "797", "hex": "#186998"}, {"code": "798", "hex": "#075B90"}, {"code": "799", "hex": "#0B5D90"}, {"code": "800", "hex": "#1B6786"}, {"code": "801", "hex": "#9BA3B7"}, {"code": "802", "hex": "#919FB9"}, {"code": "803", "hex": "#7BA2DA"}, {"code": "804", "hex": "#7EA2D6"}, {"code": "805", "hex": "#7CA0D3"}, {"code": "806", "hex": "#6799D3"}, {"code": "807", "hex": "#5B87C8"}, {"code": "808", "hex": "#6D8EC4"}, {"code": "809", "hex": "#496C9F"}, {"code": "810", "hex": "#366EA6"}, {"code": "811", "hex": "#3271A8"}, {"code": "812", "hex": "#2B67AF"}, {"code": "813", "hex": "#155498"}, {"code": "814", "hex": "#245BA4"}, {"code": "815", "hex": "#0E4F9B"}, {"code": "816", "hex": "#034894"}, {"code": "817", "hex": "#003379"}, {"code": "818", "hex": "#0E3988"}, {"code": "819", "hex": "#012779"}, {"code": "820", "hex": "#0B1E39"}, {"code": "821", "hex": "#081829"}, {"code": "822", "hex": "#122235"}, {"code": "823", "hex": "#040F29"}, {"code": "824", "hex": "#0A142B"}, {"code": "825", "hex": "#2C3641"}, {"code": "826", "hex": "#E0E087"}, {"code": "827", "hex": "#D4BF54"}, {"code": "828", "hex": "#DBC804"}, {"code": "829", "hex": "#F0A405"}, {"code": "830", "hex": "#D6AA4B"}, {"code": "831", "hex": "#BEA35F"}, {"code": "832", "hex": "#AD914E"}, {"code": "833", "hex": "#9F894A"}, {"code": "834", "hex": "#A59748"}, {"code": "835", "hex": "#A79631"}, {"code": "836", "hex": "#9C870C"}, {"code": "837", "hex": "#82702E"}, {"code": "838", "hex": "#957724"}, {"code": "839", "hex": "#957420"}, {"code": "840", "hex": "#8E6F34"}, {"code": "841", "hex": "#AD8449"}, {"code": "842", "hex": "#88672B"}, {"code": "843", "hex": "#8B631E"}, {"code": "844", "hex": "#A36D20"}, {"code": "845", "hex": "#946E2B"}, {"code": "846", "hex": "#865E21"}, {"code": "847", "hex": "#81500E"}, {"code": "848", "hex": "#995D1A"}, {"code": "849", "hex": "#8E5113"}, {"code": "850", "hex": "#A06E40"}, {"code": "851", "hex": "#C5C4B6"}, {"code": "852", "hex": "#B6B09B"}, {"code": "853", "hex": "#C4B7AA"}, {"code": "854", "hex": "#9F967C"}, {"code": "855", "hex": "#968565"}, {"code": "856", "hex": "#978467"}, {"code": "857", "hex": "#8D7954"}, {"code": "858", "hex": "#8A7A50"}, {"code": "859", "hex": "#9B8250"}, {"code": "860", "hex": "#87692D"}, {"code": "861", "hex": "#937847"}, {"code": "862", "hex": "#7A633E"}, {"code": "863", "hex": "#614D2A"}, {"code": "864", "hex": "#6F5733"}, {"code": "865", "hex": "#675238"}, {"code": "866", "hex": "#5E4117"}, {"code": "867", "hex": "#664E29"}, {"code": "868", "hex": "#483720"}, {"code": "869", "hex": "#53381E"}, {"code": "870", "hex": "#452D1B"}, {"code": "871", "hex": "#3E2819"}, {"code": "872", "hex": "#3C2117"}, {"code": "873", "hex": "#3A2317"}, {"code": "874", "hex": "#382414"}, {"code": "875", "hex": "#3B2719"}, {"code": "876", "hex": "#A4AAAD"}, {"code": "877", "hex": "#888B8D"}, {"code": "878", "hex": "#7F7F82"}, {"code": "879", "hex": "#81878D"}, {"code": "880", "hex": "#777F89"}, {"code": "881", "hex": "#777C88"}, {"code": "882", "hex": "#747A93"}, {"code": "883", "hex": "#474F6A"}, {"code": "884", "hex": "#202439"}, {"code": "885", "hex": "#252F49"}, {"code": "886", "hex": "#303D66"}, {"code": "887", "hex": "#466394"}, {"code": "888", "hex": "#4866A8"}, {"code": "889", "hex": "#1F468F"}, {"code": "890", "hex": "#3C4D62"}, {"code": "891", "hex": "#29497A"}, {"code": "892", "hex": "#1E3657"}, {"code": "893", "hex": "#284660"}, {"code": "894", "hex": "#213847"}, {"code": "895", "hex": "#0F2636"}, {"code": "896", "hex": "#838680"}, {"code": "897", "hex": "#A1A79B"}, {"code": "898", "hex": "#8C998D"}, {"code": "899", "hex": "#7E8877"}, {"code": "900", "hex": "#888C77"}, {"code": "901", "hex": "#DFCEBE"}, {"code": "902", "hex": "#CDB7AB"}, {"code": "903", "hex": "#B6988C"}, {"code": "904", "hex": "#B08C81"}, {"code": "905", "hex": "#998671"}, {"code": "906", "hex": "#866F48"}, {"code": "907", "hex": "#715E3D"}, {"code": "908", "hex": "#6F5F49"}, {"code": "909", "hex": "#7E6B54"}, {"code": "910", "hex": "#8F6D42"}, {"code": "911", "hex": "#80643B"}, {"code": "912", "hex": "#6E5738"}, {"code": "913", "hex": "#8F643B"}, {"code": "914", "hex": "#241D18"}, {"code": "915", "hex": "#643718"}, {"code": "916", "hex": "#6D3016"}, {"code": "917", "hex": "#753D18"}, {"code": "918", "hex": "#3E2D19"}, {"code": "919", "hex": "#403B36"}, {"code": "920", "hex": "#3B3735"}, {"code": "921", "hex": "#46413B"}, {"code": "922", "hex": "#4B4641"}, {"code": "923", "hex": "#353028"}, {"code": "924", "hex": "#2F2621"}, {"code": "925", "hex": "#2C221F"}, {"code": "926", "hex": "#C0B1AE"}, {"code": "927", "hex": "#AE9694"}, {"code": "928", "hex": "#A5958C"}, {"code": "929", "hex": "#9F7D79"}, {"code": "930", "hex": "#9C8176"}, {"code": "931", "hex": "#896F5D"}, {"code": "932", "hex": "#73584B"}, {"code": "933", "hex": "#9D8C84"}, {"code": "934", "hex": "#8A7B79"}, {"code": "935", "hex": "#8E8281"}, {"code": "936", "hex": "#8B8382"}, {"code": "937", "hex": "#70635F"}, {"code": "938", "hex": "#6F6661"}, {"code": "939", "hex": "#2A2225"}, {"code": "940", "hex": "#222127"}, {"code": "941", "hex": "#100E11"}, {"code": "942", "hex": "#1F191A"}, {"code": "943", "hex": "#393736"}, {"code": "944", "hex": "#30312E"}, {"code": "945", "hex": "#171A1D"}, {"code": "946", "hex": "#21272D"}, {"code": "947", "hex": "#181E25"}, {"code": "948", "hex": "#050E27"}, {"code": "949", "hex": "#050E1C"}, {"code": "950", "hex": "#141D29"}, {"code": "951", "hex": "#AEA998"}, {"code": "952", "hex": "#A09B8A"}, {"code": "953", "hex": "#8B8570"}, {"code": "954", "hex": "#998D78"}, {"code": "955", "hex": "#8F8272"}, {"code": "956", "hex": "#797264"}, {"code": "957", "hex": "#8E8778"}, {"code": "958", "hex": "#7E7A69"}, {"code": "959", "hex": "#717064"}, {"code": "960", "hex": "#74746C"}, {"code": "961", "hex": "#6F6C64"}, {"code": "962", "hex": "#7B7462"}, {"code": "963", "hex": "#625B4B"}, {"code": "964", "hex": "#524B3B"}, {"code": "965", "hex": "#53493A"}, {"code": "966", "hex": "#4B4838"}, {"code": "967", "hex": "#46412F"}, {"code": "968", "hex": "#3C3522"}, {"code": "969", "hex": "#3E3F33"}, {"code": "970", "hex": "#242419"}, {"code": "971", "hex": "#242920"}, {"code": "972", "hex": "#252E27"}, {"code": "973", "hex": "#28312C"}, {"code": "974", "hex": "#2B2420"}, {"code": "975", "hex": "#1F1B16"}, {"code": "976", "hex": "#547DA1"}, {"code": "977", "hex": "#6B727C"}, {"code": "978", "hex": "#626973"}, {"code": "979", "hex": "#656A6E"}, {"code": "980", "hex": "#5F676B"}, {"code": "981", "hex": "#5A6166"}, {"code": "982", "hex": "#46454A"}, {"code": "983", "hex": "#363739"}, {"code": "984", "hex": "#424041"}, {"code": "985", "hex": "#48433E"}, {"code": "986", "hex": "#3E3A33"}, {"code": "987", "hex": "#4B4940"}, {"code": "988", "hex": "#54544D"}, {"code": "989", "hex": "#6A6D66"}, {"code": "990", "hex": "#606867"}, {"code": "991", "hex": "#555C5E"}, {"code": "992", "hex": "#5C5F5E"}, {"code": "993", "hex": "#4F504A"}, {"code": "994", "hex": "#2F373D"}, {"code": "995", "hex": "#293239"}, {"code": "996", "hex": "#202F36"}, {"code": "997", "hex": "#273F3D"}, {"code": "998", "hex": "#2C3D3B"}, {"code": "999", "hex": "#162331"}, {"code": "1000", "hex": "#141E1D"}, {"code": "1001", "hex": "#A3BAC9"}, {"code": "1002", "hex": "#668EB9"}, {"code": "1003", "hex": "#6594C6"}, {"code": "1004", "hex": "#6498D0"}, {"code": "1005", "hex": "#7CA5DB"}, {"code": "1006", "hex": "#4F86B9"}, {"code": "1007", "hex": "#3975B6"}, {"code": "1008", "hex": "#3D76B9"}, {"code": "1009", "hex": "#426EAA"}, {"code": "1010", "hex": "#39588D"}, {"code": "1011", "hex": "#285399"}, {"code": "1012", "hex": "#123F86"}, {"code": "1013", "hex": "#06366A"}, {"code": "1014", "hex": "#093D74"}, {"code": "1015", "hex": "#254A77"}, {"code": "1016", "hex": "#335070"}, {"code": "1017", "hex": "#092061"}, {"code": "1018", "hex": "#0E2A46"}, {"code": "1019", "hex": "#082963"}, {"code": "1020", "hex": "#102749"}, {"code": "1021", "hex": "#203448"}, {"code": "1022", "hex": "#1D2C3F"}, {"code": "1023", "hex": "#0F1D33"}, {"code": "1024", "hex": "#0C172A"}, {"code": "1025", "hex": "#101928"}, {"code": "1026", "hex": "#D4D6D2"}, {"code": "1027", "hex": "#D5D6C4"}, {"code": "1028", "hex": "#D8DAC1"}, {"code": "1029", "hex": "#DBDDB7"}, {"code": "1030", "hex": "#E4E781"}, {"code": "1031", "hex": "#D9D956"}, {"code": "1032", "hex": "#DED53E"}, {"code": "1033", "hex": "#D8B107"}, {"code": "1034", "hex": "#CDAC58"}, {"code": "1035", "hex": "#B89904"}, {"code": "1036", "hex": "#A39237"}, {"code": "1037", "hex": "#6F6628"}, {"code": "1038", "hex": "#594F2A"}, {"code": "1039", "hex": "#A3A523"}, {"code": "1040", "hex": "#AEB552"}, {"code": "1041", "hex": "#AABD87"}, {"code": "1042", "hex": "#ACCE90"}, {"code": "1043", "hex": "#68814A"}, {"code": "1044", "hex": "#7F6830"}, {"code": "1045", "hex": "#BA7745"}, {"code": "1046", "hex": "#C37521"}, {"code": "1047", "hex": "#AD6A15"}, {"code": "1048", "hex": "#B65E26"}, {"code": "1049", "hex": "#C04F2E"}, {"code": "1050", "hex": "#CA6857"}, {"code": "1051", "hex": "#C9B9BA"}, {"code": "1052", "hex": "#D8BEBA"}, {"code": "1053", "hex": "#C7A3A3"}, {"code": "1054", "hex": "#D4B9BA"}, {"code": "1055", "hex": "#CEB4CB"}, {"code": "1056", "hex": "#DAAFC5"}, {"code": "1057", "hex": "#D68CA4"}, {"code": "1058", "hex": "#DD96AF"}, {"code": "1059", "hex": "#BA7E9E"}, {"code": "1060", "hex": "#AE7891"}, {"code": "1061", "hex": "#BC597D"}, {"code": "1062", "hex": "#992B60"}, {"code": "1063", "hex": "#961A63"}, {"code": "1064", "hex": "#8C1B57"}, {"code": "1065", "hex": "#751F4B"}, {"code": "1066", "hex": "#AB2351"}, {"code": "1067", "hex": "#A42147"}, {"code": "1068", "hex": "#B02E3F"}, {"code": "1069", "hex": "#A71D1E"}, {"code": "1070", "hex": "#731319"}, {"code": "1071", "hex": "#B12813"}, {"code": "1072", "hex": "#986283"}, {"code": "1073", "hex": "#8F526C"}, {"code": "1074", "hex": "#842A40"}, {"code": "1075", "hex": "#823451"}, {"code": "1076", "hex": "#7B505F"}, {"code": "1077", "hex": "#724B69"}, {"code": "1078", "hex": "#53293E"}, {"code": "1079", "hex": "#491733"}, {"code": "1080", "hex": "#411750"}, {"code": "1081", "hex": "#3F3479"}, {"code": "1082", "hex": "#211E54"}, {"code": "1083", "hex": "#1E1E42"}, {"code": "1084", "hex": "#21112C"}, {"code": "1085", "hex": "#514457"}, {"code": "1086", "hex": "#3A293B"}, {"code": "1087", "hex": "#201938"}, {"code": "1088", "hex": "#16102C"}, {"code": "1089", "hex": "#171330"}, {"code": "1090", "hex": "#2B1F3C"}, {"code": "1091", "hex": "#1A1A2E"}, {"code": "1092", "hex": "#292534"}, {"code": "1093", "hex": "#261C22"}, {"code": "1094", "hex": "#2A202B"}, {"code": "1095", "hex": "#1B151F"}, {"code": "1096", "hex": "#26141F"}, {"code": "1097", "hex": "#5D1834"}, {"code": "1098", "hex": "#651E3A"}, {"code": "1099", "hex": "#63233F"}, {"code": "1100", "hex": "#5A2031"}, {"code": "1101", "hex": "#DECEBC"}, {"code": "1102", "hex": "#E3CDBD"}, {"code": "1103", "hex": "#D9C1B9"}, {"code": "1104", "hex": "#E3C3BA"}, {"code": "1105", "hex": "#B2908A"}, {"code": "1106", "hex": "#924043"}, {"code": "1107", "hex": "#831043"}, {"code": "1108", "hex": "#6C1739"}, {"code": "1109", "hex": "#DA791E"}, {"code": "1110", "hex": "#BA3F07"}, {"code": "1111", "hex": "#A38604"}, {"code": "1112", "hex": "#634F33"}, {"code": "1113", "hex": "#4C5539"}, {"code": "1114", "hex": "#528D34"}, {"code": "1115", "hex": "#146840"}, {"code": "1116", "hex": "#449492"}, {"code": "1117", "hex": "#569CAA"}, {"code": "1118", "hex": "#117591"}, {"code": "1119", "hex": "#045991"}, {"code": "1120", "hex": "#2F5262"}, {"code": "1121", "hex": "#32525D"}, {"code": "1122", "hex": "#1E3952"}, {"code": "1123", "hex": "#0A3385"}, {"code": "1124", "hex": "#284578"}, {"code": "1125", "hex": "#0A1830"}, {"code": "1126", "hex": "#C6BEA8"}, {"code": "1127", "hex": "#E4D8B9"}, {"code": "1128", "hex": "#C8B69B"}, {"code": "1129", "hex": "#B5A595"}, {"code": "1130", "hex": "#B09D90"}, {"code": "1131", "hex": "#A69281"}, {"code": "1132", "hex": "#B4AA8D"}, {"code": "1133", "hex": "#AD9974"}, {"code": "1134", "hex": "#908067"}, {"code": "1135", "hex": "#9B8869"}, {"code": "1136", "hex": "#927C5D"}, {"code": "1137", "hex": "#8F8376"}, {"code": "1138", "hex": "#A19B8C"}, {"code": "1139", "hex": "#9F9C95"}, {"code": "1140", "hex": "#A7A9A2"}, {"code": "1141", "hex": "#949A97"}, {"code": "1142", "hex": "#83898C"}, {"code": "1143", "hex": "#91959B"}, {"code": "1144", "hex": "#97989F"}, {"code": "1145", "hex": "#ACABAD"}, {"code": "1146", "hex": "#9E9B9C"}, {"code": "1147", "hex": "#8B8A8B"}, {"code": "1148", "hex": "#848277"}, {"code": "1149", "hex": "#A2A39D"}, {"code": "1150", "hex": "#899695"}, {"code": "1151", "hex": "#A5AAA8"}, {"code": "1152", "hex": "#777B7F"}, {"code": "1153", "hex": "#83858B"}, {"code": "1154", "hex": "#939185"}, {"code": "1155", "hex": "#878583"}, {"code": "1156", "hex": "#999C9D"}, {"code": "1157", "hex": "#898D95"}, {"code": "1158", "hex": "#929298"}, {"code": "1159", "hex": "#4E596A"}, {"code": "1160", "hex": "#495158"}, {"code": "1161", "hex": "#434851"}, {"code": "1162", "hex": "#424A4F"}, {"code": "1163", "hex": "#272F32"}, {"code": "1164", "hex": "#474744"}, {"code": "1165", "hex": "#222F38"}, {"code": "1166", "hex": "#252828"}, {"code": "1167", "hex": "#4D5352"}, {"code": "1168", "hex": "#676F67"}, {"code": "1169", "hex": "#5E5D4D"}, {"code": "1170", "hex": "#687046"}, {"code": "1171", "hex": "#42575D"}, {"code": "1172", "hex": "#5A6A72"}, {"code": "1173", "hex": "#445457"}, {"code": "1174", "hex": "#26312E"}, {"code": "1175", "hex": "#4B545D"}, {"code": "1176", "hex": "#8B8879"}, {"code": "1177", "hex": "#6A6652"}, {"code": "1178", "hex": "#5D5A46"}, {"code": "1179", "hex": "#575948"}, {"code": "1180", "hex": "#485352"}, {"code": "1181", "hex": "#605E56"}, {"code": "1182", "hex": "#706755"}, {"code": "1183", "hex": "#665A48"}, {"code": "1184", "hex": "#706355"}, {"code": "1185", "hex": "#665A4B"}, {"code": "1186", "hex": "#554E45"}, {"code": "1187", "hex": "#5D554D"}, {"code": "1188", "hex": "#3E3527"}, {"code": "1189", "hex": "#453B2E"}, {"code": "1190", "hex": "#41352A"}, {"code": "1191", "hex": "#341E1B"}, {"code": "1192", "hex": "#252424"}, {"code": "1193", "hex": "#31374B"}, {"code": "1194", "hex": "#364055"}, {"code": "1195", "hex": "#212D39"}, {"code": "1196", "hex": "#252E33"}, {"code": "1197", "hex": "#192226"}, {"code": "1198", "hex": "#192228"}, {"code": "1199", "hex": "#050B12"}, {"code": "1200", "hex": "#32363D"}, {"code": "1201", "hex": "#D1C4A6"}, {"code": "1202", "hex": "#CEC1AB"}, {"code": "1203", "hex": "#E4C6D0"}, {"code": "1204", "hex": "#D7BAB6"}, {"code": "1205", "hex": "#B68F88"}, {"code": "1206", "hex": "#B08568"}, {"code": "1207", "hex": "#B47592"}, {"code": "1208", "hex": "#9B5B71"}, {"code": "1209", "hex": "#C76F89"}, {"code": "1210", "hex": "#704142"}, {"code": "1211", "hex": "#6A323D"}, {"code": "1212", "hex": "#863361"}, {"code": "1213", "hex": "#71223F"}, {"code": "1214", "hex": "#662E50"}, {"code": "1215", "hex": "#5A234D"}, {"code": "1216", "hex": "#68344D"}, {"code": "1217", "hex": "#83253A"}, {"code": "1218", "hex": "#6A1521"}, {"code": "1219", "hex": "#A42F4C"}, {"code": "1220", "hex": "#A7133B"}, {"code": "1221", "hex": "#AB2626"}, {"code": "1222", "hex": "#A14041"}, {"code": "1223", "hex": "#AEB2AD"}, {"code": "1224", "hex": "#9FA4A6"}, {"code": "1225", "hex": "#9FA5A9"}, {"code": "1226", "hex": "#ADC1B6"}, {"code": "1227", "hex": "#8FBAA0"}, {"code": "1228", "hex": "#7AA257"}, {"code": "1229", "hex": "#75A74F"}, {"code": "1230", "hex": "#788F71"}, {"code": "1231", "hex": "#A8C8DA"}, {"code": "1232", "hex": "#8CC1D8"}, {"code": "1233", "hex": "#7AB2C6"}, {"code": "1234", "hex": "#57749B"}, {"code": "1235", "hex": "#607698"}, {"code": "1236", "hex": "#6C82A7"}, {"code": "1237", "hex": "#527F8B"}, {"code": "1238", "hex": "#215C7A"}, {"code": "1239", "hex": "#2886B8"}, {"code": "1240", "hex": "#147A8D"}, {"code": "1241", "hex": "#1C6377"}, {"code": "1242", "hex": "#2A5C75"}, {"code": "1243", "hex": "#2A566A"}, {"code": "1244", "hex": "#1F6D4F"}, {"code": "1245", "hex": "#324039"}, {"code": "1246", "hex": "#2A3C3C"}, {"code": "1247", "hex": "#19262B"}, {"code": "1248", "hex": "#494E52"}, {"code": "1249", "hex": "#2B2E32"}, {"code": "1250", "hex": "#2E2C30"}, {"code": "1251", "hex": "#CBA465"}, {"code": "1252", "hex": "#D68F0D"}, {"code": "1253", "hex": "#EC9415"}, {"code": "1254", "hex": "#DD8143"}, {"code": "1255", "hex": "#CD702B"}, {"code": "1256", "hex": "#A05D21"}, {"code": "1257", "hex": "#985914"}, {"code": "1258", "hex": "#CE7C61"}, {"code": "1259", "hex": "#B15112"}, {"code": "1260", "hex": "#9C582F"}, {"code": "1261", "hex": "#A36952"}, {"code": "1262", "hex": "#A18548"}, {"code": "1263", "hex": "#9E9342"}, {"code": "1264", "hex": "#1B101C"}, {"code": "1265", "hex": "#22152F"}, {"code": "1266", "hex": "#251C46"}, {"code": "1267", "hex": "#3F406D"}, {"code": "1268", "hex": "#473D5A"}, {"code": "1269", "hex": "#32202B"}, {"code": "1270", "hex": "#41272D"}, {"code": "1271", "hex": "#25202D"}, {"code": "1272", "hex": "#1E1C28"}, {"code": "1273", "hex": "#1D152F"}, {"code": "1274", "hex": "#273165"}, {"code": "1275", "hex": "#3D435F"}, {"code": "1276", "hex": "#959BA5"}, {"code": "1277", "hex": "#848896"}, {"code": "1278", "hex": "#8A8AA0"}, {"code": "1279", "hex": "#998AA9"}, {"code": "1280", "hex": "#BCACC0"}, {"code": "1281", "hex": "#9A9DA1"}, {"code": "1282", "hex": "#899B78"}, {"code": "1283", "hex": "#8C9C31"}, {"code": "1284", "hex": "#5F5E15"}, {"code": "1285", "hex": "#7E7457"}, {"code": "1286", "hex": "#917D67"}, {"code": "1287", "hex": "#8E7761"}, {"code": "1288", "hex": "#66522E"}, {"code": "1289", "hex": "#484947"}, {"code": "1290", "hex": "#5C5A51"}, {"code": "1291", "hex": "#3E4446"}, {"code": "1292", "hex": "#2E3436"}, {"code": "1293", "hex": "#152728"}, {"code": "1294", "hex": "#06121F"}, {"code": "1295", "hex": "#201C1F"}, {"code": "1296", "hex": "#131114"}, {"code": "1297", "hex": "#414546"}, {"code": "1298", "hex": "#352E27"}, {"code": "1299", "hex": "#0C1528"}, {"code": "1300", "hex": "#695337"}];
+    const threadBD20s2Image = "./bd-home-assets/threadBD20s2Image.png";
+    const threadBD20s2Colors = [{"code": "322", "hex": "#171F32"}, {"code": "366", "hex": "#818784"}, {"code": "1008", "hex": "#3D76B9"}, {"code": "1018", "hex": "#0E2A46"}, {"code": "113", "hex": "#4F0407"}, {"code": "1187", "hex": "#5D554D"}, {"code": "1191", "hex": "#341E1B"}, {"code": "266", "hex": "#204A65"}, {"code": "274", "hex": "#132935"}, {"code": "313", "hex": "#304A68"}, {"code": "339", "hex": "#3A3E47"}, {"code": "341", "hex": "#4D5358"}, {"code": "353", "hex": "#ADA69A"}, {"code": "358", "hex": "#746959"}, {"code": "363", "hex": "#3A3429"}, {"code": "385", "hex": "#C69A03"}, {"code": "423", "hex": "#383B29"}, {"code": "438", "hex": "#705220"}, {"code": "448", "hex": "#924828"}, {"code": "450", "hex": "#A38680"}, {"code": "453", "hex": "#D3CAB2"}, {"code": "456", "hex": "#AB9878"}, {"code": "486", "hex": "#573D29"}, {"code": "488", "hex": "#442918"}, {"code": "492", "hex": "#261D17"}, {"code": "493", "hex": "#2B2018"}, {"code": "558", "hex": "#592A39"}, {"code": "560", "hex": "#4E0C12"}, {"code": "625", "hex": "#701422"}, {"code": "677", "hex": "#4F357F"}, {"code": "825", "hex": "#2C3641"}, {"code": "861", "hex": "#937847"}, {"code": "865", "hex": "#675238"}, {"code": "908", "hex": "#6F5F49"}, {"code": "325", "hex": "#0C1116"}, {"code": "301", "hex": "#D6D6D7"}];
+    const threadBD20s3Colors = [{"code": "322", "hex": "#171F32"}, {"code": "366", "hex": "#818784"}, {"code": "1187", "hex": "#5D554D"}, {"code": "1191", "hex": "#341E1B"}, {"code": "266", "hex": "#204A65"}, {"code": "339", "hex": "#3A3E47"}, {"code": "353", "hex": "#ADA69A"}, {"code": "358", "hex": "#746959"}, {"code": "363", "hex": "#3A3429"}, {"code": "423", "hex": "#383B29"}, {"code": "437", "hex": "#7C561C"}, {"code": "438", "hex": "#705220"}, {"code": "440", "hex": "#A15F20"}, {"code": "442", "hex": "#6A481C"}, {"code": "448", "hex": "#924828"}, {"code": "453", "hex": "#D3CAB2"}, {"code": "456", "hex": "#AB9878"}, {"code": "459", "hex": "#AF894C"}, {"code": "480", "hex": "#715534"}, {"code": "481", "hex": "#6E4C2A"}, {"code": "486", "hex": "#573D29"}, {"code": "488", "hex": "#442918"}, {"code": "492", "hex": "#261D17"}, {"code": "493", "hex": "#2B2018"}, {"code": "560", "hex": "#4E0C12"}, {"code": "625", "hex": "#701422"}, {"code": "865", "hex": "#675238"}, {"code": "908", "hex": "#6F5F49"}, {"code": "325", "hex": "#0C1116"}, {"code": "301", "hex": "#D6D6D7"}];
+    const thread20s2UpdatedImage = "./bd-home-assets/thread20s2UpdatedImage.png";
+    const thread500gImage = "./bd-home-assets/thread500gImage.png";
+    const zipperMetal20Image = "./bd-home-assets/zipperMetal20Image.png";
+const zipperMetal20PDF = "./bd-home-assets/zipperMetal20PDF.pdf";
+const zipperMetal150Image = "./bd-home-assets/zipperMetal150Image.png";
+const zipperMetal80Image = "./bd-home-assets/zipperMetal80Image.png";
+const zipperMetal80PDF = "./bd-home-assets/zipperMetal80PDF.pdf";
+const button24Image = "./bd-home-assets/button24Image.png";
+const button24PDF = "./bd-home-assets/button24PDF.pdf";
+const categories = [
+      {
+        name: "بەکەره", nameEn: "Sewing threads",
+        nameAr: "خيوط الخياطة",
+        color: "#FFF8E7",
+        image: "images/spools.jpg",
+        icon: "🧵",
+        products: [
+          {
+            name: "بەکەرێن خەیاتیێ(40s/20)", nameEn: "Sewing threads (40s/20)",
+            nameAr: "خيوط الخياطة(40s/20)",
+            image: threadBD3000Image, icon: "🧵",
+            threadPreview: true, bdThreadPreview: true, colors: threadBD3000Colors
+          },
+		  {
+            name: "بەکەرێن خەیاتیێ یێن دەبل",
+            nameEn: "Double sewing threads",
+            nameAr: "خيوط خياطة دبل",
+            image: threadBD20s2Image,
+            threadPreview: true, bdThreadPreview: true, hideColorSearch: true,
+            bdThreadOutline: "M 319 503 C 318 479 380 467 440 467 C 500 485 588 485 646 467 C 711 465 763 482 764 504 C 772 710 778 932 796 1081 C 809 1152 720 1197 552 1201 C 401 1201 281 1165 289 1088 C 308 891 307 686 319 503 Z",
+            bdThreadLabel: "M 425 650 Q 544 656 669 653 L 670 951 Q 545 957 419 950 Z",
+            colors: [
+              {code: "black", hex: "#111111", name: "رەش", nameEn: "Black", nameAr: "أسود"},
+              {code: "white", hex: "#F3F3F1", name: "سپی", nameEn: "White", nameAr: "أبيض"}
+            ],
+            icon: "🧵"
+            },
+		   {
+           name: "بەکەرێن خەیاتیێ یێن نیڤ کیلو",
+           nameEn: "Half-kilo sewing threads",
+           nameAr: "خيوط خياطة نصف كيلو",
+           image: thread500gImage,
+           threadPreview: true, bdThreadPreview: true, hideColorSearch: true,
+           bdThreadOutline: "M 318 413 C 334 375 434 370 544 373 C 656 370 748 384 766 416 C 772 644 776 890 799 1116 C 810 1186 715 1233 547 1238 C 388 1235 277 1191 287 1114 C 307 863 309 643 318 413 Z",
+           bdThreadLabel: "M 440 653 Q 548 653 657 654 L 656 902 Q 548 908 438 901 Z",
+           colors: [
+             {code: "black", hex: "#111111", name: "رەش", nameEn: "Black", nameAr: "أسود"},
+             {code: "white", hex: "#F3F3F1", name: "سپی", nameEn: "White", nameAr: "أبيض"}
+           ],
+           icon: "🧵"
+          },
+          {
+            name: "بەکەرێن ئۆڤەرێ(D150)", nameEn: "Overlock threads (D150)",
+            nameAr: "خيوط الأوفر(D150)",
+            image: threadD150Image, threadPreview: true, colors: threadD150Colors,
+            icon: "🧵",
+            images: ["over1.jpeg","over2.jpeg","10.jpg", "11.jpg", "12.jpg", "13.jpg","14.jpg", "15.jpg", "16.jpg", "17.jpg","18.jpeg",
+			"19.jpeg", "20.jpeg", "21.jpeg","22.jpeg", "23.jpeg", "24.jpeg", "25.jpeg","26.jpeg", "27.jpeg", "28.jpeg", "29.jpeg",]
+          },
+{
+            name: "بەکەرێن خەیاتیێ(20s/2)", nameEn: "Sewing threads (20s/2)",
+            nameAr: "خيوط الخياطة(20s/2)",
+            image: thread20s2UpdatedImage,
+            threadPreview: true, bdThreadPreview: true, colors: threadBD20s2Colors,
+            bdThreadOutline: "M 319 503 C 318 479 380 467 440 467 C 500 485 588 485 646 467 C 711 465 763 482 764 504 C 772 710 778 932 796 1081 C 809 1152 720 1197 552 1201 C 401 1201 281 1165 289 1088 C 308 891 307 686 319 503 Z",
+            bdThreadLabel: "M 425 650 Q 544 656 669 653 L 670 951 Q 545 957 419 950 Z",
+            icon: "🧵"
+          },		  {
+            name: "بەکەرێن خەیاتیێ(20s/3)", nameEn: "Sewing threads (20s/3)",
+            nameAr: "خيوط الخياطة(20s/3)",
+            image: thread20s2UpdatedImage,
+            threadPreview: true, bdThreadPreview: true, colors: threadBD20s3Colors,
+            bdThreadOutline: "M 319 503 C 318 479 380 467 440 467 C 500 485 588 485 646 467 C 711 465 763 482 764 504 C 772 710 778 932 796 1081 C 809 1152 720 1197 552 1201 C 401 1201 281 1165 289 1088 C 308 891 307 686 319 503 Z",
+            bdThreadLabel: "M 425 650 Q 544 656 669 653 L 670 951 Q 545 957 419 950 Z",
+            icon: "🧵"
+          }
+        ]
+      },
+      {
+        name: "زنجیر", nameEn: "Zippers",
+        nameAr: "السحابات",
+        color: "#BDB76B",
+        image: "images/zippers.jpg",
+        icon: "〰️",
+        products: [
+          {
+            name: "زنجیرێن نایلون", nameEn: "Nylon zippers",
+            nameAr: "سحابات نایلون",
+            image: "images/clothing-zippers.jpg",
+            icon: "〰️",
+            // بابەتێن نموونە: ناڤ، ڕەنگ و فایلێن وێنەیان ب حەزا خو بگوهۆڕە.
+            // بۆ زێدەکرنا بابەتەکی، ئێک ژ ڤان بلۆکان کۆپی بکە.
+            products: [
+             {
+    name: "ڤەکری", nameEn: "Open-end zippers",
+    nameAr: "مفتوح",
+    color: "#2d6c9d",
+    icon: "〰️",
+    image: "images/nylon-topic-1.jpg",
+
+    products: [
+      {
+        name: "65سم", nameEn: "65 cm",
+        nameAr: "65سم",
+        image: zipperPreviewImage,
+        pdf: "catalog65.pdf",
+        catalogImage: zipperPreviewImage,
+        colorPreview: true,
+        images: [
+          "images/nylon-topic-1.jpg",
+          "images/nylon-topic-1-detail.jpg"
+		  
+        ]
+      },
+      {
+        name: "85سم", nameEn: "85 cm",
+        nameAr: "85سم",
+        image: zipper85Image, catalogImage: zipper85Image, pdf: "catalog85.pdf",
+        pdfData: zipper85PDF, colorPreview: true, tintStart: 0.096, colors: [{"code": "223", "hex": "#263574"}, {"code": "295", "hex": "#B79B7D"}, {"code": "516", "hex": "#2D2B20"}, {"code": "276", "hex": "#F4EDC6"}, {"code": "511", "hex": "#343223"}, {"code": "301", "hex": "#83645E"}, {"code": "500", "hex": "#4B3213"}, {"code": "322", "hex": "#151519"}, {"code": "BD366", "hex": "#B0B1B0"}, {"code": "C169", "hex": "#414858"}, {"code": "311", "hex": "#5A5861"}]
+      },
+	  {  name: "150سم", nameEn: "150 cm", nameAr: "150سم",
+        image: "./bd-home-assets/product-31.png",
+        threadPreview: true, zipper150Preview: true, hideColorSearch: true,
+        colors: [
+          {code: "original", hex: "#111111", name: "رەش", nameEn: "Black", nameAr: "أسود"},
+          {code: "gold", hex: "#D9A72E", name: "زەر", nameEn: "Yellow", nameAr: "أصفر"},
+          {code: "328", hex: "#33322C"}
+        ]
+        }
+    ]
+  },
+  {
+    name: "گرتی", nameEn: "Closed-end zippers",
+    nameAr: "مغلق",
+    color: "#95673d",
+    icon: "〰️",
+    image: "images/nylon-topic-2.jpg",
+
+    products: [
+      {
+        name: "رقم3", nameEn: "No. 3",
+        nameAr: "رقم3",
+        image: zipperNo3Image, catalogImage: zipperNo3Image,
+        pdf: "catalogno3.pdf", pdfData: zipperNo3PDF,
+        colorPreview: true, tintStart: 0.105, colors: zipperNo3Colors,
+        images: [
+          "images/nylon-topic-2.jpg",
+          "images/nylon-topic-2-detail.jpg"
+        ]
+      }, 
+	    {
+        name: "رقم4", nameEn: "No. 4",
+        nameAr: "رقم4",
+        image: zipperNo4Image, catalogImage: zipperNo4Image,
+        pdf: "catalogno4.pdf", pdfData: zipperNo4PDF,
+        colorPreview: true, tintStart: 0.105, colors: zipperNo4Colors,
+        images: [
+          "images/nylon-topic-2.jpg",
+          "images/nylon-topic-2-detail.jpg"
+        ]
+      },
+	    {
+        name: "50سم", nameEn: "50cm",
+        nameAr: "50سم",
+        image: zipper50Image, catalogImage: zipper50Image,
+        pdf: "catalog50.pdf", pdfData: zipper50PDF,
+        colorPreview: true, tintStart: 0.09, colors: zipper50Colors,
+        images: [
+          "images/nylon-topic-2.jpg",
+          "images/nylon-topic-2-detail.jpg"
+        ]
+      },
+	  {
+        name: "زنجيرا ڤەشارتی یا درێژ (50سم، 60سم)", nameEn: "Long Invisible Zipper (50 cm, 60 cm)",
+        nameAr: "سحاب دفن (مخفي) طويل - 50سم، 60سم",
+        image: zipperDafn60Image, catalogImage: zipperDafn60Image,
+        pdf: "catalogdafn60.pdf", pdfData: zipperDafn60PDF,
+        colorPreview: true, tintStart: 0.11, tintX: [0.20, 0.72],
+        tintExcludeRects: [[0.66, 0.23, 1, 0.47]], colors: zipperDafn60Colors,
+        images: [zipperDafn60Image]
+      },
+      {
+        name: "زنجيرا ڤەشارتی یا كورت", nameEn: "Short Invisible Zipper",
+        nameAr: "سحاب مخفي قصير",
+        image: zipperDafnImage, catalogImage: zipperDafnImage,
+        pdf: "catalogdafn.pdf", pdfData: zipperDafnPDF,
+        colorPreview: true, tintStart: 0.11, tintX: [0.39, 0.60], colors: zipperDafnColors,
+        images: [
+          "images/nylon-topic-2-b.jpg",
+          "images/nylon-topic-2-b-detail.jpg"
+        ]
+      }
+    ]
+  }
+]
+            
+            
+          },
+		  
+		  
+         {
+            name: "زنجیرێن پلاستیک", nameEn: "Plastic zippers",
+            nameAr: "سحابات بلاستیک",
+            image: "images/clothing-zippers.jpg",
+            icon: "〰️",
+            // بابەتێن نموونە: ناڤ، ڕەنگ و فایلێن وێنەیان ب حەزا خو بگوهۆڕە.
+            // بۆ زێدەکرنا بابەتەکی، ئێک ژ ڤان بلۆکان کۆپی بکە.
+            products: [
+              {
+                name: "سحابا ساکو", nameEn: "Jacket zippers", nameAr: "سحابات القمصلة",
+                color: "#2d6c9d", icon: "〰️",
+                image: zipper80Image,
+                catalogImage: zipper80Image, pdf: "catalogkamik.pdf", pdfData: zipper80PDF,
+                colorPreview: true, tintStart: 0.10, colors: zipper80Colors,
+                images: ["images/nylon-topic-1.jpg", "images/nylon-topic-1-detail.jpg"]
+              },
+              {
+                name: "سحابا جێنز", nameEn: "Jeans zippers", nameAr: "سحاب جینز ",
+                color: "#95673d", icon: "〰️",
+                image: zipper20Image,
+                catalogImage: zipper20Image, pdf: "catalog20cm.pdf", pdfData: zipper20PDF,
+                colorPreview: true, tintStart: 0.105, preserveGold: true, colors: zipper20Colors,
+                images: ["images/nylon-topic-2.jpg", "images/nylon-topic-2-detail.jpg"]
+          },
+
+            ]
+          },
+ {
+            name: "زنجیرێن ئاسنى", nameEn: "Metal zippers",
+            nameAr: "سحابات حديد",
+            image: "images/clothing-zippers.jpg",
+            icon: "〰️",
+            // بابەتێن نموونە: ناڤ، ڕەنگ و فایلێن وێنەیان ب حەزا خو بگوهۆڕە.
+            // بۆ زێدەکرنا بابەتەکی، ئێک ژ ڤان بلۆکان کۆپی بکە.
+            products: [
+			{
+                name: "20سم", nameEn: "20cm", nameAr: "20سم",
+                color: "#56846a", icon: "〰️",
+                image: zipperMetal20Image, catalogImage: zipperMetal20Image,
+                pdf: "catalog20cmasn.pdf", pdfData: zipperMetal20PDF,
+                colorPreview: true, hideColorSearch: true,
+                tintStart: 0, tintX: [0.245,0.515],
+                tintExcludeRects: [[0.355,0.10,0.400,0.735],[0.340,0.725,0.420,0.877]],
+                colors: [{"code": "322", "hex": "#151519"}, {"code": "330", "hex": "#151827"}]
+              },
+              {
+                name: "80سم", nameEn: "80cm", nameAr: "80سم",
+                color: "#2d6c9d", icon: "〰️",
+                image: zipperMetal80Image, catalogImage: zipperMetal80Image,
+                pdf: "catalog80cmasn.pdf", pdfData: zipperMetal80PDF,
+                colorPreview: true, metal80Preview: true, hideColorSearch: true,
+                colors: [{"code": "BLACK", "hex": "#111111", "name": "رەش / سیلڤەر", "nameEn": "Black / Silver", "nameAr": "أسود / فضي", "silver": true}, {"code": "BLACK-GOLD", "hex": "#111111", "name": "رەش / گولدی", "nameEn": "Black / Gold", "nameAr": "أسود / ذهبي", "original": true}, {"code": "311", "hex": "#5A5861"}, {"code": "330", "hex": "#151827"}, {"code": "303", "hex": "#312524"}, {"code": "292", "hex": "#857359"}, {"code": "297", "hex": "#726151"}, {"code": "328", "hex": "#33322C"}]
+              },
+              {
+                name: "150سم", nameEn: "150cm", nameAr: "150سم",
+                color: "#95673d", icon: "〰️",
+                image: zipperMetal150Image,
+                images: [zipperMetal150Image]
+              }
+            ]
+          },
+        ]
+      },
+      {
+        name: "ئوتی", nameEn: "Irons",
+        nameAr: "المكاوي",
+        color: "#af5c36",
+        image: "images/irons.jpg",
+        icon: "♨️",
+        products: [
+          {
+            name:  "ئوتیێن SILVER STAR   " , nameEn: "SILVER STAR irons",
+            nameAr: "المكاوي SILVER STAR",
+            image: "ss5.PNG",
+            icon: "♨️",
+            images: ["ss1.PNG","ss2.PNG","ss3.PNG","ss4.PNG","ss5.PNG","ss6.PNG"]
+          },
+		    {
+            name:  "کەڤەرێ ئوتیێ  " , nameEn: "Iron Cover",
+            nameAr: "غطاء المكواة",
+            image: "كفرBD.PNG",
+            icon: "♨️",
+            images: ["كفرBD.PNG","3sprngth.PNG","3sprngx.PNG","2sprngth.PNG","2sprngx.PNG","كفر300L.PNG","كفر850.PNG"]
+          },
+		    {
+            name:  "مێزا ئوتیێ " , nameEn: "Ironing Table",
+            nameAr: "طاولة الكي",
+            image: "ميز كهرباي.PNG",
+            icon: "♨️",
+            images: ["ميز كهرباي.PNG", "ميز حديد.PNG" ,"ميز كبير.PNG"," ميز وسط.PNG"," ميز صغير.PNG"]
+          }
+        ]
+      },
+	  {
+  name: "دەرزیکا مەکینەیا خەیاتیێ",
+  nameEn: "Sewing Machine Needles",
+  nameAr: "إبر ماكينة الخياطة",
+  color: "#2d6c9d",
+  image: "images/needles.jpg",
+  icon: "🪡",
+
+  products: [
+    {
+      name: "HA", nameEn: "HA", nameAr: "HA",
+      color: "#2d6c9d", icon: "HA🪡",
+      image: "images/HA.jpg",
+      images: ["hao.PNG","has.PNG","hat.PNG","hay.PNG"]
+    },
+    {
+      name: "DB", nameEn: "DB", nameAr: "DB",
+      color: "#2d6c9d", icon: "DB🪡",
+      image: "images/DB.jpg",
+      images: ["dbg.PNG","dbt.PNG","dbx1.PNG","dby.PNG"]
+    },
+    {
+      name: "DP", nameEn: "DP", nameAr: "DP",
+      color: "#2d6c9d", icon: "DP🪡",
+      image: "images/DP.jpg",
+      images: ["dpgx17.PNG","dpgx5.PNG","dpx5.PNG"]
+    },
+    {
+      name: "DC", nameEn: "DC", nameAr: "DC",
+      color: "#2d6c9d", icon: "DC🪡",
+      image: "images/DC.jpg",
+      images: ["dcs.PNG","dcg.PNG"]
+    },
+    {
+      name: "DV", nameEn: "DV", nameAr: "DV",
+      color: "#2d6c9d", icon: "DV🪡",
+      image: "images/DV.jpg",
+      images: ["dv.PNG"]
+    },
+    {
+      name: "TQ", nameEn: "TQ", nameAr: "TQ",
+      color: "#2d6c9d", icon: "TQ🪡",
+      image: "images/TQ.jpg",
+      images: ["tq.PNG"]
+    },
+    {
+      name: "DN", nameEn: "DN", nameAr: "DN",
+      color: "#2d6c9d", icon: "DN🪡",
+      image: "images/DN.jpg",
+      images: ["DN.PNG"]
+    },
+    {
+      name: "CE*3", nameEn: "CE*3", nameAr: "CE*3",
+      color: "#2d6c9d", icon: "CE*3🪡",
+      image: "images/CE-3.jpg",
+      images: ["CE.PNG"]
+    },
+    {
+      name: "LW", nameEn: "LW", nameAr: "LW",
+      color: "#2d6c9d", icon: "LW🪡",
+      image: "images/LW.jpg",
+      images: ["lw.PNG"]
+    }
+	]
+	},
+	{
+        name: "چەسپا چڕچڕوک", nameEn: "Hook and Loop Fastener (Velcro)",
+        nameAr: "شريط لاصق خشن وناعم (فيلكرو)",
+        color: "#C2B280",
+        image: "images/irons.jpg",
+        icon: "♨️",
+        products: [
+          {
+            name:  "2.5cm" , nameEn: "2.5cm",
+            nameAr: "2.5cm",
+            image: "2.5cm.PNG",
+            icon: "♨️",
+            images: ["2.5cm.PNG"]
+          },
+		    {
+            name:  "2.5cm(ئەسلی)" , nameEn: "2.5cm(Original)",
+            nameAr: "2.5cm(أصلي)",
+            image: "2.5cm.PNG",
+            icon: "♨️",
+            images: ["2.5CM"]
+          },
+		    {
+            name:  "5cm" , nameEn: "5cm",
+            nameAr: "5cm",
+            image: "5cm(chasp).PNG",
+            icon: "♨️",
+            images: ["5cm(chasp).PNG"]
+          },
+		    {
+            name:  "10cm" , nameEn: "10cm",
+            nameAr: "10cm",
+            image: "10cm(chasp).PNG",
+            icon: "♨️",
+            images: ["10cm(chasp).PNG"]
+          }
+        ]
+      },
+  
+     
+	        {
+        name: "دوگمەیێن پلاستیکی", nameEn: "Plastic Buttons",
+        nameAr: "أزرار بلاستيكية",
+        color: "#ADD8E6",
+        image: "images/button.jpg",
+        icon: "🕳️",
+        products: [
+          {
+            name: "18", nameEn: "18",
+            nameAr: "18",
+            image: "./bd-home-assets/product-32.png",
+            threadPreview: true, buttonPreview: true,
+            colors: [{"code": "101", "hex": "#F7F7F5"}, {"code": "107", "hex": "#FFF7C1"}, {"code": "158", "hex": "#FF6900"}, {"code": "162", "hex": "#DA0126"}, {"code": "C169", "hex": "#414858"}, {"code": "181", "hex": "#48242F"}, {"code": "195", "hex": "#494467"}, {"code": "196", "hex": "#84758E"}, {"code": "216", "hex": "#4578BB"}, {"code": "223", "hex": "#263574"}, {"code": "225", "hex": "#25293E"}, {"code": "232", "hex": "#476DA9"}, {"code": "239", "hex": "#3A7530"}, {"code": "248", "hex": "#D2ECCB"}, {"code": "273", "hex": "#3A4B45"}, {"code": "277", "hex": "#DCC598"}, {"code": "297", "hex": "#726151"}, {"code": "298", "hex": "#605A36"}, {"code": "300", "hex": "#602B00"}, {"code": "302", "hex": "#625959"}, {"code": "305", "hex": "#282828"}, {"code": "309", "hex": "#CBC9C0"}, {"code": "311", "hex": "#5A5861"}, {"code": "322", "hex": "#151519"}, {"code": "331", "hex": "#20263F"}, {"code": "332", "hex": "#0E1618"}, {"code": "345", "hex": "#E4DBC8"}, {"code": "353", "hex": "#F9DF5C"}, {"code": "382", "hex": "#FFDFD7"}, {"code": "390", "hex": "#E0457C"}, {"code": "403", "hex": "#A1024B"}, {"code": "416", "hex": "#73587B"}, {"code": "427", "hex": "#6E469E"}, {"code": "432", "hex": "#B9404F"}, {"code": "433", "hex": "#984333"}, {"code": "444", "hex": "#C0C9D7"}, {"code": "496", "hex": "#8D6143"}, {"code": "499", "hex": "#514634"}, {"code": "516", "hex": "#2D2B20"}, {"code": "529", "hex": "#8D92A1"}, {"code": "534", "hex": "#444E51"}, {"code": "563", "hex": "#6175BC"}],
+            icon: "🕳️️"
+          },
+		  {
+            name: "24", nameEn: "24",
+            nameAr: "24",
+            image: button24Image, catalogImage: button24Image,
+            pdf: "catalogpantor.pdf", pdfData: button24PDF,
+            threadPreview: true, buttonPreview: true, hideColorSearch: true,
+            buttonEllipse: [723,544,233,238],
+            buttonHoles: [[682,494],[769,494],[682,581],[769,581]], buttonHoleRadius: 32,
+            colors: [{"code": "101", "hex": "#F7F7F5"}, {"code": "322", "hex": "#151519"}, {"code": "311", "hex": "#5A5861"}, {"code": "536", "hex": "#686B7D"}, {"code": "BD374", "hex": "#414247"}, {"code": "301", "hex": "#83645E"}, {"code": "302", "hex": "#625959"}, {"code": "330", "hex": "#151827"}, {"code": "C169", "hex": "#414858"}, {"code": "328", "hex": "#33322C"}, {"code": "517", "hex": "#3F463E"}, {"code": "519", "hex": "#242424"}, {"code": "515", "hex": "#3B351F"}, {"code": "292", "hex": "#857359"}, {"code": "277", "hex": "#DCC598"}, {"code": "293", "hex": "#926E57"}, {"code": "297", "hex": "#726151"}],
+            icon: "🕳️"
+          },
+       {
+            name: "32", nameEn: "32",
+            nameAr: "32",
+            image: "button.PNG",
+            icon: "🕳️",
+            images: []
+          },
+		  {
+            name: "34", nameEn: "34",
+            nameAr: "34",
+            image: "button.PNG",
+            icon: "🕳️",
+            images: []
+          }
+        ]
+      },
+	   {
+        name: "کوفنەر", nameEn: "Fusible Interfacing Fabric",
+        nameAr: "فازلين خياطة",
+        color: "#90EE90",
+        image: "images/button.jpg",
+        icon: "🧶",
+        products: [
+          
+		  {
+            name: "لاصق 1045HF(90سم)", nameEn: "Fusible Interfacing 1045HF(90cm)",
+            nameAr: "لاصق 1045HF(90سم)",
+            image: "لاصق 1045.PNG",
+            icon: "🧶️️",
+			images:["لاصق 1045.PNG"]
+          },
+		  {
+            name: "لاصق 1045HF(40سم)", nameEn: "Fusible Interfacing 1045HF(40cm)",
+            nameAr: "لاصق 1045HF(40سم)",
+            image: "لا1045.PNG",
+            icon: "🧶️️",
+			images:["لا1045.PNG"]
+          },
+		  {
+            name: "لاصق 1060HF(90سم)", nameEn: "Fusible Interfacing 1060HF(90cm)",
+            nameAr: "لاصق 1060HF(90سم)",
+            image: "لاصق 1060.PNG",
+            icon: "🧶️",
+			images:["لاصق 1060.PNG"]
+          },
+       {
+            name: "BD171", nameEn: "BD171",
+            nameAr: "BD171",
+            image: "BD171.PNG",
+            icon: "🧶",
+            images: ["BD171.PNG"]
+          },
+		  {
+            name: "لاصق صيني", nameEn: "Chinese Fusible Interfacing Fabric",
+            nameAr: "لاصق صيني",
+            image: "لاصق صيني.PNG",
+            icon: "🧶",
+            images: ["لاصق صيني.PNG"]
+          },
+		  {
+            name: "لاصق خيط سور", nameEn: "Fusible Interfacing with Red Thread",
+            nameAr: "لاصق بخيط أحمر",
+            image: "لاصق أحمر.PNG",
+            icon: "🧶️",
+            images: ["لاصق أحمر.PNG"]
+          },
+		  {
+            name: "لاصق خيط زەر", nameEn: "Fusible Interfacing with Yellow Thread",
+            nameAr: "لاصق خيط ‌‌‌‌أصفر",
+            image: "خيط أصفر.PNG",
+            icon: "🧶",
+            images: ["خيط أصفر.PNG"]
+          },
+		  {
+            name: "لاصق خيط کەسک", nameEn: "Fusible Interfacing with Green Thread",
+            nameAr: "لاصق خيط أخضر",
+            image: "لاصق أخضر.PNG",
+            icon: "🧶️",
+            images: ["لاصق أخضر.PNG"]
+          },
+		   
+		    {
+             name: "لاصقا قوماشی", nameEn: "Fusible Interfacing Fabric",
+             nameAr: "لاصق قماش ",
+            image: "لاصق قماش.PNG",
+            icon: "🧶️",
+            images: ["لاصق قماش.PNG"]
+          },
+		    {
+            name: "لاصقێ دوو لایان", nameEn: "Double-Sided Fusible Interfacing",
+            nameAr: "لاصق وجهين",
+            image: "لاصق وجهين.PNG",
+            icon: "🧶️",
+            images: ["لاصق وجهين.PNG"]
+          },
+		    {
+            name: "لاصقێ لاستیکی یێ ستویر", nameEn: "Thick Elastic Fusible Interfacing",
+            nameAr: "لاصق مطاطي ثخين",
+            image: "لاصق ثخين.PNG",
+            icon: "🧶️",
+            images: ["لاصق ثخين.PNG"]
+          },
+		    {
+            name: "لاصقێ لاستیکی یێ نازک", nameEn: "Lightweight Elastic Fusible Interfacing",
+            nameAr: "لاصق مطاطي خفيف",
+            image: "لاصق خفيف.PNG",
+            icon: "🧶️",
+            images: ["لاصق خفيف.PNG"]
+          },
+		    {
+            name: "قناوچە(110سم)", nameEn: "Qanawcha(110cm)",
+            nameAr: "قناوچە(110سم)",
+            image: "قناوجه110.PNG",
+            icon: "🧶️",
+            images: ["قناوجه110.PNG"]
+          },
+		   {
+            name: "قناوچە(150سم)", nameEn: "Qanawcha(150cm)",
+            nameAr: "قناوچە(150سم)",
+            image: "قناوجه150.PNG",
+            icon: "🧶️",
+            images: ["قناوجه150.PNG"]
+          }
+        ]
+      },
+	   {
+        name: "لاستیک", nameEn: "Elastic Band",
+        nameAr: "شريط مطاطي",
+        color: "#D3D3D3",
+        image: "images/button.jpg",
+        icon: "🪢",
+        products: [
+          
+		  {
+            name: "لاستیکا بازنەیی", nameEn: "Round Elastic Cord",
+            nameAr: "حبل مطاطي مدور",
+            image: "images/scissors.jpg",
+            icon: "🪢️️",
+			images:["مدور.PNG"]
+          },
+		  {
+            name: "8م", nameEn: "8mm",
+            nameAr: "8م",
+            image: "images/scissors.jpg",
+            icon: "🪢️️",
+			images:["عريض.PNG"]
+          },
+		  {
+            name: "9م", nameEn: "9mm",
+            nameAr: "9م",
+            image: "images/scissors.jpg",
+            icon: "🪢️",
+			images:["بكرة.PNG"]
+          },
+       {
+            name: "2سم", nameEn: "2cm",
+            nameAr: "2سم",
+            image: "button.PNG",
+            icon: "🪢️",
+            images: ["2cm.PNG"]
+          },
+		  {
+            name: "3سم", nameEn: "3cm",
+            nameAr: "3سم",
+            image: "button.PNG",
+            icon: "🪢",
+            images: ["3cm.PNG"]
+          },
+		  {
+            name: "4سم", nameEn: "4cm",
+            nameAr: "4سم",
+            image: "button.PNG",
+            icon: "🪢️",
+            images: ["4cm.PNG"]
+          },
+		  {
+            name: "5سم", nameEn: "5cm",
+            nameAr: "5سم",
+            image: "button.PNG",
+            icon: "🪢️",
+            images: ["5cm.PNG"]
+          },
+		  {
+            name: "10سم", nameEn: "10cm",
+            nameAr: "10سم",
+            image: "button.PNG",
+            icon: "🪢️",
+            images: ["10cm.PNG"]
+          }
+        ]
+      },
+	  {
+        name: "مقص", nameEn: "Scissors",
+        nameAr: "مقصات",
+        color: "#C8102A",
+        image: "images/accessories.jpg",
+        icon: "✂️",
+        products: [
+          {
+            name: "QK", nameEn: "QK",
+            nameAr: "QK",
+            image: "مقص.PNG",
+            icon: "✂️"
+          },
+		  {
+            name: "DJ", nameEn: "DJ",
+            nameAr: "DJ",
+            image: "مقص1.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "MERZE", nameEn: "MERZE",
+            nameAr: "MERZE",
+            image: "مقص2.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "Asaburo", nameEn: "Asaburo",
+            nameAr: "Asaburo",
+            image: "مقص3.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "LANGUIREN", nameEn: "LANGUIREN",
+            nameAr: "LANGUIREN",
+            image: "مقص5.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "PIN", nameEn: "PIN",
+            nameAr: "PIN",
+            image: "مقص6.PNG",
+            icon: "✂️"
+          },
+	 
+		  {
+            name: "DONGSUNG", nameEn: "DONGSUNG",
+            nameAr: "DONGSUNG",
+            image: "مقص7.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "Zhang Xiao Quan", nameEn: "Zhang Xiao Quan",
+            nameAr: "Zhang Xiao Quan",
+            image: "مقص8.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "ZhengTian", nameEn: "ZhengTian",
+            nameAr: "ZhengTian",
+            image: "مقص9.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "Guolong", nameEn: "Guolong",
+            nameAr: "Guolong",
+            image: "مقص10.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "ZhengTian", nameEn: "ZhengTian",
+            nameAr: "ZhengTian",
+            image: "مقص11.jpeg",
+            icon: "✂️"
+          },
+	 
+		  {
+            name: "GOLDEN PHONEIX", nameEn: "GOLDEN PHONEIX",
+            nameAr: "GOLDEN PHONEIX",
+            image: "مقص12.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "XINYI", nameEn: "XINYI",
+            nameAr: "XINYI",
+            image: "مقص13.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "مەقەسا پاککرنێ", nameEn: "مقص تنظيف",
+            nameAr: "Thread Trimming Scissors",
+            image: "مقص14.jpeg",
+            icon: "✂️"
+          },
+		   {
+            name: "مەقەسا کارەبایی یا ستوونی", nameEn: "Electric Straight Knife Cutting Machine",
+            nameAr: "مقص كهربائي عمودي",
+            image: "مقص كهربائي عمودي.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "مەقەسا مەستەرە ", nameEn: "Electric Fabric Cutting Machine with Ruler",
+            nameAr: "مقص كهربائي مسطرة",
+            image: "مقص كهربائي مسطرة.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "مەقەسا کوسەرە", nameEn: "Tailor’s Buttonhole Scissors",
+            nameAr: "مقص كوسرة",
+            image: "مقص كوسرة.PNG",
+            icon: "✂️"
+          },
+		   {
+            name: "مەقەسا کارەبایی یا دەستی یا شەحنێ", nameEn: "Rechargeable Handheld Electric Scissors",
+            nameAr: "مقص كهربائي يدوي قابل للشحن",
+            image: "مقص كهربائي يدوي.PNG",
+            icon: "✂️"
+          },		  
+		  {
+            name: "مەقەسا کارەبایی یا دەستی، ب شەحن و کارەبا", nameEn: "Handheld Electric Scissors – Rechargeable & Corded",
+            nameAr: "مقص كهربائي يدوي يعمل بالشحن والكهرباء",
+            image: "مقص كهربائي يدوي1.PNG",
+            icon: "✂️"
+          },
+		  
+        ]
+      },
+	  
+	   {
+        name: "قاش", nameEn: "Rhinestones",
+        nameAr: "ستراس",
+        color: "#FAFAF7",
+        image: "images/accessories.jpg",
+        icon: "🧿",
+        products: [
+          {
+            name: "قاش(SS6)", nameEn: "Rhinestones(SS6)",
+            nameAr: "ستراس(SS6)",
+            image: "l_purple.jpeg",
+            icon: "🧿",
+            images: ["black.PNG", "gray.PNG", "j-gray.PNG", "gold-ab.PNG", "o-ab.PNG","red.jpeg","pink.PNG","p-red.PNG","green.jpeg","new-ab.jpeg","blue.PNG","l_purple.jpeg"]
+          },
+		  {
+            name: "قاش(SS10)", nameEn: "Rhinestones(SS10)",
+            nameAr: "ستراس(SS10)",
+            image: "red.jpeg",
+            icon: "🧿",
+            images: ["black.PNG", "gray.PNG", "j-gray.PNG", "gold-ab.PNG", "o-ab.PNG","red.jpeg","pink.PNG","p-red.PNG","green.jpeg","new-ab.jpeg","blue.PNG"]
+          },
+       {
+            name: "قاش(SS20)", nameEn: "Rhinestones(SS20)",
+            nameAr: "ستراس(SS20)",
+            image: "pave.jpeg",
+            icon: "🧿",
+            images: ["black.PNG", "gray.PNG", "j-gray.PNG", "gold-ab.PNG", "o-ab.PNG","blue.PNG","pink.PNG","p-red.PNG","green.jpeg","pave.jpeg","new-ab.jpeg"]
+          }
+        ]
+      }, {
+        name: "زەیتێ مەکینەیا خەیاتیێ", nameEn: "Sewing Machine Oil",
+        nameAr: "زيت ماكينة الخياطة",
+        color: "#d49a1f",
+        image: "images/accessories.jpg",
+        icon: "🛢️",
+        products: [
+          {
+            name: "زەیتێ مەکینەیێ GIN GIN", nameEn: "GIN GIN Sewing Machine Oil",
+            nameAr: "زيت ماكينة الخياطة GIN GIN",
+            image: "gin.PNG",
+            icon: "🛢️️"
+          }, 
+		   {
+            name: "FALCON SUPER", nameEn: "FALCON SUPER",
+            nameAr: "الصقر سوبر",
+            image: "falcon.PNG",
+            icon: "🛢️"
+          }, 
+		   {
+            name: "چینی", nameEn: "Chine",
+            nameAr: "صيني",
+            image: "صيني.PNG",
+            icon: "🛢️"
+          },
+		  {
+            name: "زەیتا LUBRICANT", nameEn: "Lubricant",
+            nameAr: "زيت تشحيم LUBRICANT",
+            image: "lub.PNG",
+            icon: "🛢️"
+          },
+		  {
+            name: "100مل", nameEn: "100ml",
+            nameAr: "100مل",
+            image: "100ml.PNG",
+            icon: "🛢️"
+          },
+		  {
+            name: "50مل", nameEn: "50ml",
+            nameAr: "50مل",
+            image: "50ml.PNG",
+            icon: "🛢️"
+          },
+       {
+            name: "25مل", nameEn: "25ml",
+            nameAr: "25مل",
+            image: "25ml.PNG",
+            icon: "🛢️",
+           
+          }
+        ]
+      },
+	   {
+        name: "نیشانا قوماشی", nameEn: "Tailor’s Chalk",
+        nameAr: "حجر ألعلامه",
+        color: "#C88F9B",
+        image: "images/accessories.jpg",
+        icon: "🖍️",
+        products: [
+          {
+            name: "یابانی", nameEn: "Japan",
+            nameAr: "یابانی",
+            image: "ط ياباني.PNG",
+            icon: "🖍️️️"
+          }, 
+		   {
+            name: "تايوانى", nameEn: "Taiwan",
+            nameAr: "تايواني",
+            image: "ط تايواني.PNG",
+            icon: "🖍️️"
+          }, 
+		   {
+            name: "چینی", nameEn: "Chine",
+            nameAr: "صيني",
+            image: "ط صيني.PNG",
+            icon: "🖍️️"
+          },
+		  {
+            name: "ماليزى", nameEn: "Malaysia",
+            nameAr: "ماليزي",
+            image: "ط ماليزي.PNG",
+            icon: "🖍️️"
+          }, {
+            name: "تركى", nameEn: "Turkey",
+            nameAr: "تركي",
+            image: "ط تركي.PNG",
+            icon: "🖍️️"
+          },
+		  {
+            name: "قلم", nameEn: "Pen",
+            nameAr: "قلم",
+            image: "ط قلم.PNG",
+            icon: "🖍️️"
+          },
+		  {
+            name: "قلم حراري", nameEn: "Heat Erasable Fabric Marking Pen",
+            nameAr: "قلم حراري",
+            image: "قلم حراري.PNG",
+            icon: "🖍️"
+          }
+        ]
+      },
+	 {
+        name: "کەرستێن خەیاتیێ", nameEn: "Sewing accessories",
+        nameAr: "مستلزمات الخياطة",
+        color: "#56846a",
+        image: "images/accessories.jpg",
+        icon: "✂️",
+        products: [
+          {
+            name: "(6)قاش", nameEn: "Rhinestones(10)",
+            nameAr: "(6)ستراس",
+            image: "images/scissors.jpg",
+            icon: "✂️"
+          },
+		  {
+            name: "قاش", nameEn: "Rhinestones",
+            nameAr: "ستراس",
+            image: "images/scissors.jpg",
+            icon: "✂️"
+          },
+       {
+            name: "قاش", nameEn: "Rhinestones",
+            nameAr: "ستراس",
+            image: "black.PNG",
+            icon: "🧵",
+            images: ["black.PNG", "gray.PNG", "j-gray.PNG", "gold-ab.PNG", "o-ab.PNG","blue.PNG","pink.PNG","p-red.PNG"]
+          }
+        ]
+     
+}
+];
+
+    const labels = {
+      ku: {
+        hero: "هەمی پێتڤیێن درینگەها<br><em>لجهەکی</em>",
+        wholesale: "ب كت و كوم",
+        showProducts: "بەرهەمێن مە ببینە ←",
+        delivery: "گەهاندن بو هەمی پارێزگەهێن عیراقێ",
+        products: "بەرهەمێن مە",
+        choose: "جۆرەکێ هەلبژێرە دا بابەتێن وی ببینی.",
+        back: "→ ڤەگەڕە جۆران",
+        viewItems: "بابەتان ببینە ←",
+        viewPhotos: "وێنەیان ببینە ←",
+        missing: "وێنە نەهاتە دیتن: ",
+        whatsapp: "واتساب", phone: "موبايل:", close: "داخستن", backTo: "→ ڤەگەڕە ",
+        instagram: "ئینستاگرام",
+        facebook: "فەیس بووک",
+        tiktok: "تیک تۆک",
+        snapchat: "سناب جات"
+      },
+      ar: {
+        hero: "كل مستلزمات الخياطة<br><em>في مكان واحد</em>",
+        wholesale: "بالجملة والمفرد",
+        showProducts: "شاهد منتجاتنا ←",
+        delivery: "توصيل إلى جميع محافظات العراق",
+        products: "منتجاتنا",
+        choose: "اختر قسماً لمشاهدة منتجاته.",
+        back: "→ العودة إلى الأقسام",
+        viewItems: "شاهد المنتجات ←",
+        viewPhotos: "شاهد الصور ←",
+        missing: "تعذر عرض الصورة: ",
+        whatsapp: "واتساب", phone: "الهاتف:", close: "إغلاق", backTo: "→ العودة إلى ",
+        instagram: "إنستغرام",
+        facebook: "فيسبوك",
+        tiktok: "تيك توك",
+        snapchat: "سناب شات"
+      }
+    };
+
+    labels.en = {
+      hero: "All your sewing essentials<br><em>in one place</em>",
+      wholesale: "Wholesale & retail",
+      showProducts: "View our products →",
+      delivery: "Delivery to all governorates of Iraq",
+      products: "Our products",
+      choose: "Choose a category to explore its products.",
+      back: "← Back to categories",
+      backTo: "← Back to ",
+      viewItems: "Explore products →",
+      viewPhotos: "View photos →",
+      missing: "Image not found: ",
+      whatsapp: "WhatsApp", instagram: "Instagram", facebook: "Facebook",
+      tiktok: "TikTok", snapchat: "Snapchat", phone: "Phone:", close: "Close"
+    };
+
+    Object.assign(labels.ku, {home:"سەرەکی",search:"لێگەڕیان ل بەرهەمان…",noResults:"هیچ بەرهەمەک نەهاتە دیتن."});
+    Object.assign(labels.ar, {home:"الرئيسية",search:"ابحث عن المنتجات…",noResults:"لم يتم العثور على منتجات."});
+    Object.assign(labels.en, {home:"Home",search:"Search products…",noResults:"No products found."});
+    Object.assign(labels.ku, {iraqKurdistan:"عێراق و کوردستان",essentials:"پێتڤیێن خەیاتیێ"});
+    Object.assign(labels.ar, {iraqKurdistan:"العراق وكردستان",essentials:"مستلزمات الخياطة"});
+    Object.assign(labels.en, {iraqKurdistan:"Iraq & Kurdistan",essentials:"Sewing essentials"});
+    Object.assign(labels.ku, {lightMode:"مودێ لایت",darkMode:"مودێ نایت"});
+    Object.assign(labels.ar, {lightMode:"الوضع النهاري",darkMode:"الوضع الليلي"});
+    Object.assign(labels.en, {lightMode:"Light mode",darkMode:"Night mode"});
+    let currentLang = "ku";
+
+
+    // Theme control: remember an explicit choice and otherwise follow the device.
+    const themeToggle = document.getElementById("themeToggle");
+    function updateThemeButton() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      const action = labels[currentLang][dark ? "lightMode" : "darkMode"];
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", action);
+      themeToggle.title = action;
+    }
+    function setTheme(mode, remember = false) {
+      document.documentElement.dataset.theme = mode === "dark" ? "dark" : "light";
+      if (remember) {
+        try { localStorage.setItem("bd-sewing-theme", document.documentElement.dataset.theme); } catch (_) {}
+      }
+      updateThemeButton();
+    }
+    themeToggle.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+    });
+    if (typeof matchMedia === "function") {
+      const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
+      deviceTheme.addEventListener?.("change", event => {
+        let saved = null;
+        try { saved = localStorage.getItem("bd-sewing-theme"); } catch (_) {}
+        if (saved !== "light" && saved !== "dark") setTheme(event.matches ? "dark" : "light");
+      });
+    }
+    updateThemeButton();
+
+    const catalog = document.getElementById("products");
+    const categoryView = document.getElementById("categoryView");
+    const itemView = document.getElementById("itemView");
+    const categoryGrid = document.getElementById("categoryGrid");
+    const itemGrid = document.getElementById("itemGrid");
+    const productDialog = document.getElementById("productDialog");
+    const productGallery = document.getElementById("productGallery");
+
+    function displayName(entry) {
+      if (currentLang === "en") return entry.nameEn || entry.name;
+      return currentLang === "ar" ? (entry.nameAr || entry.name) : entry.name;
+    }
+
+    function renderZipper150(pixels, color) {
+      if (color.code === "original") return pixels;
+      const w=pixels.width, h=pixels.height;
+      const canvas=document.createElement("canvas"); canvas.width=w; canvas.height=h;
+      const m=canvas.getContext("2d");
+      m.scale(w/1086,h/1448); m.strokeStyle="#fff"; m.lineCap="round";
+      // Follow only the visible coil; stop at occlusions and metal fittings.
+      m.lineWidth=17;
+      m.stroke(new Path2D("M 307 1184 C 300 932 260 708 187 513 C 142 396 112 301 129 232 C 140 181 170 136 212 108"));
+      m.stroke(new Path2D("M 276 160 C 413 97 609 72 767 98 C 894 114 963 201 972 295 C 987 395 934 506 894 609 C 824 799 726 1065 657 1294"));
+      m.lineWidth=7;
+      m.stroke(new Path2D("M 468 195 C 568 237 711 332 788 448 C 844 514 847 584 810 671 C 770 765 692 844 591 867 C 466 895 361 842 323 742"));
+      const mask=m.getImageData(0,0,w,h).data;
+      const output=new ImageData(new Uint8ClampedArray(pixels.data),w,h);
+      const target=color.hex.match(/[a-f0-9]{2}/gi).map(v=>parseInt(v,16));
+      for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+        const i=(y*w+x)*4, nx=x/w*1086, ny=y/h*1448;
+        const r=pixels.data[i],g=pixels.data[i+1],b=pixels.data[i+2];
+        const lum=.2126*r+.7152*g+.0722*b;
+        let amount;
+        if(color.code==="gold") amount=mask[i+3]/255;
+        else {
+          if((nx>365&&nx<728&&ny>446&&ny<641)||
+             (nx>276&&nx<341&&ny>1180)||
+             (nx>625&&nx<676&&ny>1290)) continue;
+          amount=Math.max(0,Math.min(1,(150-lum)/50))*Math.max(0,Math.min(1,(38-(Math.max(r,g,b)-Math.min(r,g,b)))/20));
+        }
+        if(!amount)continue;
+        const shade=color.code==="gold"?Math.min(1.3,.32+lum/65):Math.min(1.35,.65+lum/110);
+        for(let c=0;c<3;c++)output.data[i+c]=Math.round(pixels.data[i+c]*(1-amount)+Math.min(255,target[c]*shade)*amount);
+      }
+      return output;
+    }
+
+    function renderMetal80(pixels, color) {
+      const out = new ImageData(new Uint8ClampedArray(pixels.data), pixels.width, pixels.height);
+      if (color.original) return out;
+      const target = color.hex.match(/[a-f0-9]{2}/gi).map(v=>parseInt(v,16));
+      for (let y=0;y<pixels.height;y++) for(let x=0;x<pixels.width;x++) {
+        const nx=x/pixels.width, ny=y/pixels.height;
+        if(nx<0.28 || nx>0.65 || (nx>0.63 && ny<0.22)) continue;
+        const i=(y*pixels.width+x)*4, r=pixels.data[i],g=pixels.data[i+1],b=pixels.data[i+2];
+        const lum=.2126*r+.7152*g+.0722*b, chroma=Math.max(r,g,b)-Math.min(r,g,b);
+        if(color.silver) {
+          // Only warm metal pixels become silver; black tape remains original.
+          const a=Math.min(1,Math.max(0,(r-b-12)/28))*Math.min(1,Math.max(0,(g-b-8)/20));
+          const silver=Math.min(255,lum*1.08+5);
+          for(let c=0;c<3;c++) out.data[i+c]=Math.round(pixels.data[i+c]*(1-a)+silver*a);
+        } else {
+          // Low-chroma fabric only: preserve the gold metal and white background.
+          const a=Math.min(1,Math.max(0,(150-lum)/60))*Math.min(1,Math.max(0,(38-chroma)/18));
+          const shade=Math.min(1.2,.68+lum/200), highlight=Math.max(0,lum-75)*.3;
+          for(let c=0;c<3;c++) out.data[i+c]=Math.round(pixels.data[i+c]*(1-a)+Math.min(255,target[c]*shade+highlight)*a);
+        }
+      }
+      return out;
+    }
+
+    function showZipperColors(product, colors = product.colors || zipperPreviewColors) {
+      const texts = {
+        ku: {
+          choose: "رەنگەکێ هەلبژێرە", selected: "کودێ رەنگی: ",
+          search: "ل کودێ رەنگی بگەڕە…", reset: "رەنگێ سەرەکی",
+          pdf: "کەتەلوگ PDF ↓", note: "رەنگێن شاشێ پێشبینین؛ رەنگێ ڕاستەقینە دشێت پیچەک جودا بیت.",
+          empty: "ئەڤ کودە نەهاتە دیتن.", failed: "وێنە نەهاتە ڤەکرن."
+        },
+        ar: {
+          choose: "اختر لوناً", selected: "كود اللون: ",
+          search: "ابحث بكود اللون…", reset: "اللون الأصلي",
+          pdf: "كتالوج PDF ↓", note: "معاينة تقريبية على الشاشة؛ قد يختلف اللون الفعلي قليلاً.",
+          empty: "لم يتم العثور على هذا الكود.", failed: "تعذر تحميل الصورة."
+        },
+        en: {
+          choose: "Choose a colour", selected: "Colour code: ",
+          search: "Search by colour code…", reset: "Original colour",
+          pdf: "PDF catalogue ↓", note: "Screen preview; the actual product colour may vary slightly.",
+          empty: "No matching code.", failed: "The image could not be loaded."
+        }
+      }[currentLang];
+      productGallery.replaceChildren();
+      const layout = document.createElement("div");
+      layout.className = "zipper-config";
+      const photo = document.createElement("div");
+      photo.className = "zipper-photo";
+      const canvas = document.createElement("canvas");
+      canvas.className = "zipper-canvas";
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", displayName(product));
+      const status = document.createElement("p");
+      status.className = "zipper-status";
+      status.setAttribute("aria-live", "polite");
+      status.textContent = texts.choose;
+      const note = document.createElement("p");
+      note.className = "zipper-note";
+      note.textContent = texts.note;
+      photo.append(canvas, status, note);
+      const options = document.createElement("div");
+      const search = document.createElement("input");
+      search.type = "search";
+      search.hidden = Boolean(product.hideColorSearch);
+      search.inputMode = "text";
+      search.className = "zipper-search";
+      search.placeholder = texts.search;
+      search.setAttribute("aria-label", texts.search);
+      const swatches = document.createElement("div");
+      swatches.className = "zipper-swatches";
+      const empty = document.createElement("p");
+      empty.className = "zipper-empty";
+      empty.hidden = true;
+      empty.textContent = texts.empty;
+      const actions = document.createElement("div");
+      actions.className = "zipper-actions";
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.textContent = texts.reset;
+      const pdfLink = document.createElement("a");
+      pdfLink.href = product.pdfData || zipperPreviewPDF;
+      pdfLink.download = product.pdf;
+      pdfLink.textContent = texts.pdf;
+      actions.append(reset, pdfLink);
+      options.append(search, swatches, empty);
+      layout.append(photo, options);
+      productGallery.appendChild(layout);
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const source = new Image();
+      let pixels = null;
+      let threadMask = null;
+      let selectedColor = null;
+      const buttons = [];
+      function paint(color) {
+        selectedColor = color;
+        status.textContent = color ? texts.selected + (color.name ? displayName(color) : color.code) : texts.choose;
+        buttons.forEach(({ button, entry }) => {
+          button.setAttribute("aria-pressed", String(entry === color));
+        });
+        if (!pixels) return;
+        if(product.metal80Preview) { ctx.putImageData(renderMetal80(pixels,color || colors[0]),0,0); return; }
+        if (!color) {
+          ctx.putImageData(pixels, 0, 0);
+          canvas.setAttribute("aria-label", displayName(product));
+          return;
+        }
+        if (product.zipper150Preview) {
+          ctx.putImageData(renderZipper150(pixels,color),0,0);
+          canvas.setAttribute("aria-label",displayName(product)+" — "+(color.name?displayName(color):color.code));
+          return;
+        }
+        const target = color.hex.match(/[a-f0-9]{2}/gi).map(v => parseInt(v, 16));
+        const result = ctx.createImageData(pixels.width, pixels.height);
+        result.data.set(pixels.data);
+        const data = result.data;
+        if (product.threadPreview) {
+          for (let i = 0; i < data.length; i += 4) {
+            const amount = threadMask[i+3] / 255;
+            if (!amount) continue;
+            const r = pixels.data[i], g = pixels.data[i+1], b = pixels.data[i+2];
+            const light = (0.2126*r + 0.7152*g + 0.0722*b) / 255;
+            // Preserve thread relief and the pale reflections of the wrapping.
+            const shade = product.buttonPreview ? Math.min(1, 0.58 + light * 2.8) : product.bdThreadPreview ? Math.min(1.18, 0.74 + light * 2.4) : Math.min(1.45, light / 0.48);
+            const reflection = product.buttonPreview ? Math.max(0, Math.min(1, (light - 0.18) / 0.82)) : product.bdThreadPreview ? 0 : Math.min(0.8, Math.max(0, (light - 0.57) / 0.43));
+            for (let c = 0; c < 3; c++) {
+              const tint = Math.min(255, target[c] * shade);
+              const value = tint * (1-reflection) + 255 * reflection;
+              data[i+c] = Math.round(pixels.data[i+c] * (1-amount) + value * amount);
+            }
+          }
+          ctx.putImageData(result, 0, 0);
+          canvas.setAttribute("aria-label", displayName(product) + " — " + texts.selected + color.code);
+          return;
+        }
+        // Keep the upper label, white background and metallic highlights unchanged.
+        for (let y = Math.floor(pixels.height * (product.tintStart ?? 0.132)); y < pixels.height; y++) {
+          for (let x = 0; x < pixels.width; x++) {
+            if (product.preserveGold) {
+              const nx = x / pixels.width, ny = y / pixels.height;
+              if ((ny < 0.74 && nx > 0.478 && nx < 0.522) ||
+                  (ny >= 0.74 && ny < 0.855 && nx > 0.466 && nx < 0.538)) continue;
+            }
+            if (product.tintX && (x / pixels.width < product.tintX[0] || x / pixels.width > product.tintX[1])) continue;
+            if (product.tintExcludeRects?.some(([x0,y0,x1,y1]) => x/pixels.width >= x0 && x/pixels.width <= x1 && y/pixels.height >= y0 && y/pixels.height <= y1)) continue;
+            const i = (y * pixels.width + x) * 4;
+            const r = pixels.data[i], g = pixels.data[i+1], b = pixels.data[i+2];
+            const lum = 0.2126*r + 0.7152*g + 0.0722*b;
+            const chroma = Math.max(r,g,b) - Math.min(r,g,b);
+            const mask = Math.min(1, Math.max(0, (190-lum)/45)) *
+              Math.min(1, Math.max(0, (42-chroma)/18));
+            if (!mask) continue;
+            const shade = Math.min(1.2, 0.68 + lum / 200);
+            const highlight = Math.max(0, lum-75) * 0.3;
+            for (let c = 0; c < 3; c++) {
+              const tinted = Math.min(255, target[c] * shade + highlight);
+              data[i+c] = Math.round(pixels.data[i+c]*(1-mask) + tinted*mask);
+            }
+          }
+        }
+        ctx.putImageData(result, 0, 0);
+        canvas.setAttribute("aria-label", displayName(product) + " — " + texts.selected + color.code);
+      }
+      colors.forEach(entry => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "zipper-swatch";
+        button.setAttribute("aria-pressed", "false");
+        button.setAttribute("aria-label", texts.selected + (entry.name ? displayName(entry) : entry.code));
+        button.title = entry.code;
+        const chip = document.createElement("span");
+        chip.className = "zipper-chip";
+        chip.style.backgroundColor = entry.hex;
+        chip.setAttribute("aria-hidden", "true");
+        const code = document.createElement("span");
+        code.className = "zipper-code";
+        code.textContent = entry.name ? displayName(entry) : entry.code;
+        if (entry.code.startsWith("#") || entry.code.includes("Coffee")) code.style.fontSize = "12px";
+        button.append(chip, code);
+        button.addEventListener("click", () => paint(entry));
+        buttons.push({ button, entry });
+        swatches.appendChild(button);
+      });
+      search.addEventListener("input", () => {
+        const query = search.value.trim()
+          .replace(/[٠-٩]/g, n => String(n.charCodeAt(0)-0x660))
+          .replace(/[۰-۹]/g, n => String(n.charCodeAt(0)-0x6f0));
+        let matches = 0;
+        buttons.forEach(({ button, entry }) => {
+          button.hidden = !entry.code.toUpperCase().includes(query.toUpperCase());
+          if (!button.hidden) matches++;
+        });
+        empty.hidden = matches > 0;
+      });
+      reset.addEventListener("click", () => paint(null));
+      source.onload = () => {
+        const scale = Math.min(1, 900/source.naturalWidth);
+        canvas.width = Math.round(source.naturalWidth*scale);
+        canvas.height = Math.round(source.naturalHeight*scale);
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        if (product.threadPreview && !product.zipper150Preview) {
+          const maskCanvas = document.createElement("canvas");
+          maskCanvas.width = canvas.width;
+          maskCanvas.height = canvas.height;
+          const m = maskCanvas.getContext("2d");
+          if (product.buttonPreview) {
+            m.scale(canvas.width/1448, canvas.height/1086);
+            m.fillStyle = "#fff";
+            m.beginPath(); m.ellipse(...(product.buttonEllipse || [723,544,252,256]),0,0,Math.PI*2); m.fill();
+            m.globalCompositeOperation = "destination-out";
+            (product.buttonHoles || [[671,490],[779,490],[671,595],[779,595]]).forEach(([x,y]) => {
+              m.beginPath(); m.ellipse(x,y,product.buttonHoleRadius || 37,product.buttonHoleRadius || 36,0,0,Math.PI*2); m.fill();
+            });
+          } else if (product.bdThreadPreview) {
+            m.scale(canvas.width/1086, canvas.height/1448);
+            m.fillStyle = "#fff";
+            const outline = new Path2D(product.bdThreadOutline || "M 375 523 C 375 500 414 494 447 494 C 485 511 595 510 639 494 C 680 495 708 503 711 522 L 758 1102 C 771 1162 704 1199 552 1203 C 426 1205 322 1173 329 1110 Z");
+            m.fill(outline);
+            m.globalCompositeOperation = "destination-out";
+            const label = new Path2D(product.bdThreadLabel || "M 438 689 Q 551 695 673 690 L 679 978 Q 548 990 430 974 Z");
+            m.fill(label);
+          } else {
+          m.scale(canvas.width/960, canvas.height/1280);
+          m.fillStyle = "#fff";
+          m.beginPath();
+          m.moveTo(316,294);
+          m.bezierCurveTo(347,240,655,228,730,291);
+          m.bezierCurveTo(736,380,721,670,718,870);
+          m.bezierCurveTo(718,966,702,1030,674,1046);
+          m.bezierCurveTo(583,1088,389,1082,323,1020);
+          m.bezierCurveTo(284,982,292,916,295,830);
+          m.bezierCurveTo(297,632,303,409,316,294);
+          m.closePath(); m.fill();
+          m.globalCompositeOperation = "destination-out";
+          m.beginPath();
+          m.moveTo(423,474); m.lineTo(627,468);
+          m.lineTo(626,701); m.lineTo(428,708);
+          m.closePath(); m.fill();
+          }
+          threadMask = m.getImageData(0,0,canvas.width,canvas.height).data;
+          if (product.bdThreadPreview) {
+            for (let i=0; i<threadMask.length; i+=4) {
+              const r=pixels.data[i], g=pixels.data[i+1], b=pixels.data[i+2];
+              const lum=0.2126*r+0.7152*g+0.0722*b;
+              const neutral=Math.max(0,Math.min(1,(65-(Math.max(r,g,b)-Math.min(r,g,b)))/30));
+              threadMask[i+3] *= Math.max(0,Math.min(1,(180-lum)/60))*neutral;
+            }
+          }
+        }
+        if (selectedColor) paint(selectedColor);
+        else if (product.zipper150Preview || product.metal80Preview) paint(colors[0]);
+      };
+      source.onerror = () => { status.textContent = texts.failed; };
+      source.src = product.image;
+    }
+
+    function showProduct(product) {
+      document.getElementById("productDialogTitle").textContent =
+        displayName(product);
+
+      productGallery.replaceChildren();
+      productDialog.classList.toggle("product-dialog--pdf", Boolean(product.pdf || product.threadPreview));
+
+      if (product.threadPreview) {
+        showZipperColors(product);
+        productDialog.showModal();
+        return;
+      }
+      if (product.pdf) {
+        const pdfUrl = new URL(product.pdf, document.baseURI);
+        if (!["http:", "https:", "file:"].includes(pdfUrl.protocol)) return;
+
+        const pdfLabels = {
+          ku: "PDF ڤەکە ↗",
+          ar: "افتح ملف PDF ↗",
+          en: "Open PDF ↗"
+        };
+        const coverLabels = {
+          ku: ["کەتەلوگ", "کلیک بکە بو دیتنا رەنگا"],
+          ar: ["الكتالوج", "اضغط لمشاهدة الألوان"],
+          en: ["Catalogue", "Click to view the colours"]
+        };
+        const cover = document.createElement("button");
+        cover.type = "button";
+        cover.className = "catalog-cover-button";
+
+        const art = document.createElement("span");
+        art.className = "catalog-cover-art";
+        art.setAttribute("aria-hidden", "true");
+        ["#a32940", "#e4ba67", "#5876af", "#4e7766", "#92608b", "#d88c67",
+          "#28384e", "#9b9d73", "#8b6460"].forEach(color => {
+          const swatch = document.createElement("span");
+          swatch.style.background = color;
+          art.appendChild(swatch);
+        });
+        cover.appendChild(art);
+
+        if (product.catalogImage) {
+          const coverImage = document.createElement("img");
+          coverImage.alt = "";
+          coverImage.hidden = true;
+          coverImage.onload = () => {
+            art.hidden = true;
+            coverImage.hidden = false;
+          };
+          coverImage.onerror = () => {
+            art.hidden = false;
+            coverImage.remove();
+          };
+          coverImage.src = product.catalogImage;
+          cover.appendChild(coverImage);
+        }
+        const coverTitle = document.createElement("span");
+        coverTitle.className = "catalog-cover-title";
+        coverTitle.textContent = coverLabels[currentLang][0];
+        const coverHint = document.createElement("span");
+        coverHint.className = "catalog-cover-hint";
+        coverHint.textContent = coverLabels[currentLang][1];
+        cover.append(coverTitle, coverHint);
+
+        const openLink = document.createElement("a");
+        openLink.className = "product-pdf-link";
+        openLink.href = pdfUrl.href;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = pdfLabels[currentLang];
+
+        cover.addEventListener("click", () => {
+          if (product.colorPreview) {
+            showZipperColors(product);
+            return;
+          }
+          const frame = document.createElement("iframe");
+          frame.className = "product-pdf-frame";
+          frame.title = displayName(product);
+          frame.src = pdfUrl.href;
+          productGallery.replaceChildren(openLink, frame);
+          openLink.focus();
+        });
+        productGallery.appendChild(cover);
+        productDialog.showModal();
+        return;
+      }
+
+      const pictures = product.images ||
+        (product.image ? [product.image] : []);
+
+      pictures.forEach(source => {
+        const picture = document.createElement("img");
+        picture.src = source;
+        picture.alt = displayName(product);
+
+        picture.onerror = () => {
+          const note = document.createElement("p");
+          note.textContent = labels[currentLang].missing + source;
+          picture.replaceWith(note);
+        };
+
+        productGallery.appendChild(picture);
+      });
+
+      productDialog.showModal();
+    }
+
+    document.getElementById("closeProductDialog")
+      .addEventListener("click", () => productDialog.close());
+
+    productDialog.addEventListener("close", () => {
+      productGallery.replaceChildren();
+      productDialog.classList.remove("product-dialog--pdf");
+    });
+
+    productDialog.addEventListener("click", event => {
+      if (event.target === productDialog) productDialog.close();
+    });
+
+    function makeCard(entry, color, hint, onClick) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "catalog-card";
+      if (entry === categories[0]) card.classList.add("catalog-card--milky");
+      card.style.setProperty("--accent", color);
+
+      const art = document.createElement("span");
+      art.className = "catalog-art";
+      const iconPaths = {
+        "🧵": '<path d="M7 4h10v3H7zM7 17h10v3H7zM8 7v10m8-10v10M8 9h8m-8 3h8m-8 3h8"/>',
+        "〰️": '<path d="M8 3v18m8-18v18M8 6h4m0 3h4m-8 3h4m0 3h4m-8 3h4"/><path d="M10 2h4v5h-4z"/>',
+        "♨️": '<path d="M4 14h16l1 5H3l1-5Zm3 0 2-7h7l3 7M11 4V2m4 2V2"/>',
+        "🪡": '<path d="M4 21 15 4c3-4 7-1 4 3L4 21ZM16 6l2-3"/>',
+        "🕳️": '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',
+        "🧶": '<path d="M4 5h13v15H4zM4 5l4-3h13v15l-4 3M17 5l4-3M7 9h7m-7 4h7m-7 4h7"/>',
+        "🪢": '<ellipse cx="12" cy="12" rx="9" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="2"/><path d="M3 12v4c0 7 18 7 18 0v-4"/>',
+        "✂️": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>',
+        "🧿": '<path d="m12 2 9 7-9 13L3 9Zm-9 7h18M8 3 6 9l6 13 6-13-2-6"/>',
+        "🛢️": '<path d="M7 6h10v15H7zM9 6V3h6v3M10 11h4M12 14v4"/>',
+        "🖍️": '<path d="m4 20 1-6L16 3l5 5L10 19l-6 1Zm1-6 5 5M14 5l5 5"/>'
+      };
+      art.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (iconPaths[entry.icon] || '<path d="M3 5h18v14H3zM8 5v14m8-14v14"/>') + '</svg>';
+
+      if (entry.image) {
+        const img = document.createElement("img");
+        img.src = entry.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        art.appendChild(img);
+      }
+
+      const body = document.createElement("span");
+      body.className = "catalog-card__body";
+
+      const name = document.createElement("span");
+      name.className = "catalog-card__name";
+      name.textContent = displayName(entry);
+
+      const sub = document.createElement("span");
+      sub.className = "catalog-card__hint";
+      sub.textContent = hint;
+
+      body.append(name, sub);
+
+      const bar = document.createElement("span");
+      bar.className = "catalog-card__bar";
+
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      arrow.setAttribute("viewBox", "0 0 24 24"); arrow.setAttribute("fill", "none"); arrow.setAttribute("stroke", "currentColor"); arrow.setAttribute("stroke-width", "1.5"); arrow.setAttribute("aria-hidden", "true"); arrow.classList.add("card-arrow");
+      arrow.innerHTML = '<path d="M4 12h15m-6-6 6 6-6 6"/>';
+      card.append(art, body, bar, arrow);
+      card.addEventListener("click", onClick);
+
+      return card;
+    }
+
+    // هەر بابەتەک products هەبیت، بابەتێن دی ڤەدکەت؛ یێ دوماهیکێ وێنەیان ڤەدکەت.
+    const catalogPath = [];
+    const backButton = document.getElementById("backToCategories");
+
+    function hasProducts(entry) {
+      return Array.isArray(entry.products) && entry.products.length > 0;
+    }
+
+    function renderCatalog() {
+      const parent = catalogPath[catalogPath.length - 1];
+      const grid = parent ? itemGrid : categoryGrid;
+      const entries = parent ? parent.products : categories;
+      const inheritedColor = [...catalogPath].reverse().find(entry => entry.color)?.color || "#2d6c9d";
+      grid.replaceChildren();
+      const query = document.getElementById("catalogSearch").value.trim().toLocaleLowerCase();
+      const visibleEntries = entries.filter(entry => [entry.name, entry.nameAr, entry.nameEn].some(name => name?.toLocaleLowerCase().includes(query)));
+      document.getElementById("catalogEmpty").hidden = visibleEntries.length > 0;
+      visibleEntries.forEach(entry => {
+        grid.appendChild(makeCard(
+          entry,
+          entry.color || inheritedColor,
+          hasProducts(entry) ? labels[currentLang].viewItems :
+            (entry.threadPreview ? {ku:"رەنگان ببینە ←", ar:"شاهد الألوان ←", en:"View colours →"}[currentLang] : entry.pdf ? { ku: "PDF ببینە ←", ar: "شاهد ملف PDF ←", en: "View PDF →" }[currentLang] :
+              labels[currentLang].viewPhotos),
+          () => {
+            if (hasProducts(entry)) {
+              document.getElementById("catalogSearch").value = "";
+              catalogPath.push(entry);
+              renderCatalog();
+              catalog.scrollIntoView({ behavior: "smooth" });
+              backButton.focus({ preventScroll: true });
+            } else {
+              showProduct(entry);
+            }
+          }
+        ));
+      });
+      grid.querySelectorAll(".catalog-card").forEach((card,index) => {
+        card.style.setProperty("--delay", `${Math.min(index,7)*40}ms`);
+        card.classList.add("reveal-in");
+      });
+      categoryView.hidden = Boolean(parent);
+      itemView.hidden = !parent;
+      if (parent) {
+        document.getElementById("itemHeading").textContent = displayName(parent);
+        const previous = catalogPath[catalogPath.length - 2];
+        backButton.textContent = previous
+          ? labels[currentLang].backTo + displayName(previous)
+          : labels[currentLang].back;
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!labels[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+      document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+        element.setAttribute("aria-label", labels[lang][element.dataset.i18nAria]);
+      });
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = labels[lang][element.dataset.i18n];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(element => {
+        element.innerHTML = labels[lang][element.dataset.i18nHtml];
+      });
+
+      document.querySelectorAll("[data-lang]").forEach(button => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.lang === lang)
+        );
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = labels[lang][element.dataset.i18nPlaceholder];
+      });
+      updateThemeButton();
+      if (productDialog.open) productDialog.close();
+      renderCatalog();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.addEventListener("click", () => {
+        setLanguage(button.dataset.lang);
+      });
+    });
+
+    document.getElementById("showCategories")
+      .addEventListener("click", event => {
+        event.preventDefault();
+        document.getElementById("catalogSearch").value = "";
+        catalog.hidden = false;
+        catalogPath.length = 0;
+        renderCatalog();
+        catalog.scrollIntoView({ behavior: "smooth" });
+      });
+
+    document.getElementById("backToCategories")
+      .addEventListener("click", () => {
+        document.getElementById("catalogSearch").value = "";
+        const previousEntry = catalogPath.pop();
+        renderCatalog();
+        catalog.scrollIntoView({ behavior: "smooth" });
+        const grid = catalogPath.length ? itemGrid : categoryGrid;
+        const entries = catalogPath.length ? catalogPath[catalogPath.length - 1].products : categories;
+        const index = entries.indexOf(previousEntry);
+        if (index >= 0) grid.children[index].focus({ preventScroll: true });
+      });
+
+    document.getElementById("catalogSearch").addEventListener("input", renderCatalog);
+    document.getElementById("dockProducts").addEventListener("click", event => {
+      event.preventDefault();
+      document.getElementById("catalogSearch").value = "";
+      catalogPath.length = 0;
+      renderCatalog();
+      catalog.scrollIntoView({behavior:"smooth"});
+    });
+    document.getElementById("heroProduct").src = "./bd-home-assets/heroProduct.jpg";
+    document.querySelector(".mobile-dock a").classList.add("is-active");
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.target.id === "products") {
+          document.querySelectorAll(".mobile-dock a").forEach(link => link.classList.remove("is-active"));
+          document.querySelector(entry.isIntersecting ? "#dockProducts" : ".mobile-dock a").classList.add("is-active");
+        }
+      });
+    }, {threshold:0.05});
+    sectionObserver.observe(catalog);
+    setLanguage("ku");
+  </script>
+</body>
+</html>
